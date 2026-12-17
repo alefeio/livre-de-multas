@@ -30,10 +30,10 @@ const STEPS = [
 ];
 
 const CTA_CLASS =
-  "inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#25D366] px-8 py-4 text-lg font-bold text-white shadow-lg transition hover:brightness-110 sm:w-auto";
+  "inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#1f8f4e] px-8 py-3 text-base font-semibold text-white transition hover:bg-[#187a42] sm:w-auto";
 
 const CTA_CLASS_FOCUSED =
-  "inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#25D366] px-5 py-3 text-base font-bold text-white shadow-lg transition hover:brightness-110 sm:w-auto sm:px-8 sm:py-4 sm:text-lg";
+  "inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#1f8f4e] px-6 py-3 text-base font-semibold text-white transition hover:bg-[#187a42] sm:w-auto sm:px-8";
 
 interface ServiceLandingProps {
   menu: MenuData | null;
@@ -68,8 +68,8 @@ function WhatsAppCta({
 function ProfessionalCard({ priority = false }: { priority?: boolean }) {
   return (
     <>
-      <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-white/5">
-        <div className="relative h-[200px] w-full sm:h-[280px] md:h-[360px]">
+      <div className="relative overflow-hidden rounded-[1.6rem] border border-[#c6a15b]/25 bg-[#182433]">
+        <div className="relative h-[240px] w-full sm:h-[300px] md:h-[400px]">
           <Image
             src="/images/profissional.jpg"
             alt={PROFESSIONAL_PHOTO_ALT}
@@ -80,10 +80,10 @@ function ProfessionalCard({ priority = false }: { priority?: boolean }) {
           />
         </div>
       </div>
-      <div className="mt-4 rounded-3xl border border-white/10 bg-white/5 p-5">
-        <p className="text-lg font-extrabold text-white">{PROFESSIONAL_NAME}</p>
-        <p className="text-sm font-semibold text-[#fec655]">{PROFESSIONAL_ROLE}</p>
-        <p className="mt-2 text-sm text-gray-400">{ADDRESS}</p>
+      <div className="mt-4 rounded-2xl bg-[#f7f4ee] p-5">
+        <p className="font-serif text-xl text-[#142033]">{PROFESSIONAL_NAME}</p>
+        <p className="mt-1 text-sm font-medium text-[#8a6a32]">{PROFESSIONAL_ROLE}</p>
+        <p className="mt-2 text-sm leading-6 text-[#5c6570]">{ADDRESS}</p>
       </div>
     </>
   );
@@ -224,7 +224,7 @@ export default function ServiceLanding({ menu, content, variant = "default" }: S
                     </span>
                   </div>
 
-                  <h1 className="!text-[1.75rem] !leading-snug font-extrabold text-white sm:!text-3xl md:!text-5xl">
+                  <h1 className="font-serif text-[2.1rem] font-semibold leading-[1.12] text-white sm:text-4xl md:text-5xl">
                     {content.h1}
                   </h1>
 
@@ -246,27 +246,25 @@ export default function ServiceLanding({ menu, content, variant = "default" }: S
           </section>
 
           {!isFocused && (
-            <section className="bg-[#070a0f] py-12 md:py-16" id="identificacao">
+            <section className="bg-[#f7f4ee] py-16 md:py-20" id="identificacao">
               <div className="mx-auto max-w-3xl px-5 text-center sm:px-6 md:px-10">
-                <h2 className="text-2xl font-extrabold text-white md:text-3xl">{content.identificationHeading}</h2>
-                <p className="mt-4 text-base leading-relaxed text-gray-300 md:text-lg">{content.identificationText}</p>
+                <h2 className="font-serif text-3xl font-semibold !text-[#142033]">{content.identificationHeading}</h2>
+                <p className="mt-4 text-base leading-7 text-[#4d5563] md:text-lg">{content.identificationText}</p>
               </div>
             </section>
           )}
 
-          <section className="bg-blue-950 py-12 md:py-16" id="como-funciona">
+          <section className="bg-[#101826] py-16 md:py-20" id="como-funciona">
             <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-10">
-              <h2 className="mb-8 text-center text-2xl font-extrabold text-white md:text-3xl">
-                <span className="text-[#fec655]">Como funciona</span>
+              <h2 className="mb-10 text-center font-serif text-3xl font-semibold text-white">
+                Como funciona
               </h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {STEPS.map((step) => (
-                  <div key={step.num} className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-xl font-bold text-white">
-                      {step.num}
-                    </span>
-                    <p className="mt-4 font-semibold text-white">{step.title}</p>
-                    <p className="mt-2 text-sm text-gray-400">{step.text}</p>
+                  <div key={step.num} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                    <span className="font-serif text-3xl text-[#e4c98a]">0{step.num}</span>
+                    <p className="mt-4 font-serif text-xl text-white">{step.title}</p>
+                    <p className="mt-2 text-sm leading-6 text-white/65">{step.text}</p>
                   </div>
                 ))}
               </div>
@@ -278,16 +276,16 @@ export default function ServiceLanding({ menu, content, variant = "default" }: S
             </div>
           </section>
 
-          <section className="bg-[#070a0f] py-12 md:py-16" id="analise">
+          <section className="bg-[#f7f4ee] py-16 md:py-20" id="analise">
             <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-10">
-              <h2 className="mb-8 text-center text-2xl font-extrabold text-white md:text-3xl">O que é analisado</h2>
+              <h2 className="mb-8 text-center font-serif text-3xl font-semibold !text-[#142033]">O que é analisado</h2>
               <ul className="mx-auto grid max-w-3xl gap-3 sm:grid-cols-2">
                 {content.analyzed.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-gray-200"
+                    className="flex items-start gap-3 rounded-2xl border border-[#e4dccf] bg-white px-4 py-3 text-sm text-[#142033]"
                   >
-                    <span className="text-[#fec655]" aria-hidden>
+                    <span className="text-[#8a6a32]" aria-hidden>
                       ✓
                     </span>
                     {item}
@@ -297,14 +295,14 @@ export default function ServiceLanding({ menu, content, variant = "default" }: S
             </div>
           </section>
 
-          <section className="bg-blue-950 py-12 md:py-16" id="situacoes">
+          <section className="bg-[#101826] py-16 md:py-20" id="situacoes">
             <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-10">
-              <h2 className="mb-8 text-center text-2xl font-extrabold text-white md:text-3xl">Situações relacionadas</h2>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <h2 className="mb-8 text-center font-serif text-3xl font-semibold text-white">Situações relacionadas</h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {content.situations.map((item) => (
-                  <div key={item.title} className="rounded-2xl border border-white/10 bg-white/5 p-5">
-                    <p className="font-semibold text-white">{item.title}</p>
-                    <p className="mt-1 text-sm text-gray-400">{item.detail}</p>
+                  <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                    <p className="font-serif text-lg text-white">{item.title}</p>
+                    <p className="mt-1 text-sm leading-6 text-white/60">{item.detail}</p>
                   </div>
                 ))}
               </div>
@@ -360,10 +358,10 @@ export default function ServiceLanding({ menu, content, variant = "default" }: S
             </nav>
           )}
 
-          <section className="bg-[#fec655] py-12 md:py-16" id="cta-final">
+          <section className="bg-[#142033] py-16 md:py-20" id="cta-final">
             <div className="mx-auto max-w-4xl px-5 text-center sm:px-6">
-              <h2 className="text-2xl font-extrabold !text-[#0c1a26] md:text-4xl">{content.ctaFinalHeading}</h2>
-              <p className="mt-3 text-base font-medium text-[#0c1a26]/90">
+              <h2 className="font-serif text-3xl font-semibold text-white md:text-4xl">{content.ctaFinalHeading}</h2>
+              <p className="mt-3 text-base leading-7 text-white/75">
                 Atendimento em Belém – PA. Cada caso é analisado individualmente.
               </p>
               <WhatsAppCta href={whatsappHref} label={ctaLabel} focused={isFocused} className="mt-8" />

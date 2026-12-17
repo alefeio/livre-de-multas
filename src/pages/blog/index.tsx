@@ -168,8 +168,19 @@ export default function PageBlog({ menu }: HomePageProps) {
             <div className="min-h-screen">
                 <Analytics />
                 <MenuComponent menuData={menu} />
-                <main className="max-w-full mx-auto pt-32 md:pt-40">
-                    <Blog perPage={9} />
+                <main className="mx-auto max-w-full bg-[#101826] pt-28 md:pt-32">
+                    <header className="mx-auto max-w-7xl px-5 pb-10 text-center sm:px-6 md:px-10 md:pb-12">
+                        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e4c98a]">Blog</p>
+                        <h1 className="mt-3 font-serif text-3xl font-semibold text-white md:text-5xl">
+                            Artigos sobre Multas e Direito de Trânsito
+                        </h1>
+                        <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/70">
+                            Leia artigos sobre defesa de multas, CNH provisória, recurso de multa, bafômetro, suspensão da CNH e direito de trânsito.
+                        </p>
+                    </header>
+                    <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-6 md:px-10 md:pb-24">
+                        <Blog perPage={9} />
+                    </div>
                     <Footer menuData={menu} />
                 </main>
             </div>

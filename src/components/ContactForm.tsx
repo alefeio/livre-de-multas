@@ -74,13 +74,13 @@ const ContactForm: React.FC<{ pageSlug?: string }> = ({ pageSlug }) => {
   };
 
   return (
-    <div className="relative bg-white rounded-3xl shadow-2xl p-8 md:p-10 max-w-2xl mx-auto">
-      {/* Título */}
-      <div className="text-center mb-8">
-        <h2 className="text-[#0c1a26] text-3xl md:text-4xl font-extrabold">
-          <span className="text-[#fec655]">Analisar meu caso</span>
+    <div className="relative mx-auto max-w-2xl rounded-2xl border border-[#e4dccf] bg-[#fbf8f3] p-6 shadow-[0_18px_50px_rgba(16,24,38,0.18)] md:p-10">
+      <div className="mb-8 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6a32]">Contato</p>
+        <h2 className="mt-3 font-serif text-3xl font-semibold !text-[#142033] md:text-4xl">
+          Analisar meu caso
         </h2>
-        <p className="text-gray-700 mt-3 text-base md:text-lg">
+        <p className="mt-3 text-base leading-7 text-[#4d5563] md:text-lg">
           Preencha os dados abaixo para que possamos entender sua situação.
           Quanto antes analisarmos, melhor para organizar os prazos.
         </p>
@@ -140,7 +140,7 @@ const ContactForm: React.FC<{ pageSlug?: string }> = ({ pageSlug }) => {
         <select
           value={receivedNotification}
           onChange={(e) => setReceivedNotification(e.target.value)}
-          className="input-base"
+          className="input-base text-sm sm:text-base"
         >
           <option value="">Você já recebeu notificação?</option>
           <option value="SIM">Sim</option>
@@ -170,7 +170,7 @@ const ContactForm: React.FC<{ pageSlug?: string }> = ({ pageSlug }) => {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="mt-2 w-full flex items-center justify-center gap-2 px-6 py-3 bg-[#fec655] text-[#0c1a26] font-bold rounded-full shadow-lg transition-all duration-200 hover:brightness-95 disabled:opacity-60"
+          className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#142033] px-6 font-semibold text-white transition hover:bg-[#1c2d46] disabled:opacity-60"
         >
           {status === "submitting" ? "Enviando..." : "Quero analisar meu caso"}
           <FaPaperPlane />

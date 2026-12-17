@@ -211,11 +211,14 @@ export default function Home({ menu, testimonials }: HomeProps) {
           <LandingCtaFinal />
 
           <span id="blog" className="block scroll-mt-36" aria-hidden="true" />
-          <section className="relative w-full overflow-hidden bg-blue-950 pt-12 md:pt-20" aria-label="Artigos do blog">
-            <div className="container relative z-10 mx-auto flex max-w-7xl flex-col items-center px-5 py-12 sm:px-6 md:px-10 md:py-16">
-              <h2 className="mb-8 text-2xl font-extrabold leading-tight text-white md:mb-10 md:text-4xl">
-                <span className="text-[#fec655]">Artigos</span> e orientações
-              </h2>
+          <section className="relative w-full overflow-hidden bg-[#101826] py-16 md:py-24" aria-label="Artigos do blog">
+            <div className="relative z-10 mx-auto flex max-w-7xl flex-col px-5 sm:px-6 md:px-10">
+              <div className="mb-10 text-center">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e4c98a]">Blog</p>
+                <h2 className="mt-3 font-serif text-3xl font-semibold text-white md:text-4xl">
+                  Artigos e orientações
+                </h2>
+              </div>
               <Blog limit={6} showVerTodos />
             </div>
           </section>
@@ -224,12 +227,13 @@ export default function Home({ menu, testimonials }: HomeProps) {
           <Contato />
 
           <span id="localizacao" />
-          <section className="bg-white" aria-labelledby="localizacao-titulo">
-            <div className="relative z-10 flex flex-col items-center px-5 py-12 sm:px-6 md:px-10 md:py-16">
-              <h2 id="localizacao-titulo" className="text-2xl font-extrabold leading-tight text-blue-950 md:text-4xl">
+          <section className="bg-[#f7f4ee]" aria-labelledby="localizacao-titulo">
+            <div className="relative z-10 flex flex-col items-center px-5 py-16 sm:px-6 md:px-10 md:py-24">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6a32]">Belém</p>
+              <h2 id="localizacao-titulo" className="mt-3 font-serif text-3xl font-semibold !text-[#142033] md:text-4xl">
                 Onde estamos
               </h2>
-              <address className="mt-4 mb-8 not-italic text-center text-base text-gray-600 md:text-lg">
+              <address className="mb-8 mt-4 not-italic text-center text-base leading-7 text-[#4d5563] md:text-lg">
                 Livre de Multas
                 <br />
                 Av. Gov. José Malcher, 153, sala 12
@@ -238,7 +242,7 @@ export default function Home({ menu, testimonials }: HomeProps) {
                 <br />
                 WhatsApp: +55 91 98100-6131
               </address>
-              <div className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-2xl">
+              <div className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-[#e4dccf] bg-white">
                 <div className="w-full" style={{ paddingBottom: "56.25%" }}>
                   <iframe
                     title="Localização do escritório Livre de Multas em Belém"

@@ -20,7 +20,7 @@ export default function RelatedPosts({ posts }: RelatedPostsProps) {
   return (
     <nav
       aria-label="Leia também"
-      className="mt-10 mx-auto w-full max-w-7xl px-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-sm md:p-8"
+      className="mx-auto mt-10 w-full max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-8 md:px-8"
     >
       <h2 className="text-xl font-extrabold text-white md:text-2xl">Leia também</h2>
       <p className="mt-1 text-sm text-gray-300">

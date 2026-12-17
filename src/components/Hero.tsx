@@ -13,100 +13,86 @@ const PROFISSIONAL = {
   alt: PROFESSIONAL_PHOTO_ALT,
 };
 
-const CTA_CLASS =
-  "inline-flex items-center justify-center rounded-full bg-[#25D366] px-8 py-4 text-lg font-bold text-white shadow-lg transition-all duration-300 hover:brightness-110";
-
 export default function Hero() {
   return (
     <section
-      className="relative overflow-hidden bg-blue-950 pt-24 pb-10 sm:pt-28 sm:pb-14 md:pt-36 md:pb-20"
+      className="relative overflow-hidden bg-[#101826] pb-16 pt-28 md:pb-24 md:pt-36"
       id="inicio"
     >
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[#fec655]/10 blur-3xl" />
-        <div className="absolute bottom-[-240px] right-[-160px] h-[520px] w-[520px] rounded-full bg-white/5 blur-3xl" />
+        <div className="absolute inset-y-0 right-0 hidden w-1/2 bg-[radial-gradient(circle_at_top_right,rgba(198,161,91,0.18),transparent_55%)] md:block" />
+        <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-[#c6a15b]/40 to-transparent" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 md:px-10">
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-14">
-          <div className="flex flex-col gap-4 md:gap-6">
-            <p className="inline-flex w-fit items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-gray-200">
-              Belém – PA
-            </p>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 md:grid-cols-[1.05fr_0.95fr] md:gap-16 md:px-10">
+        <div className="flex flex-col gap-5 md:gap-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e4c98a]">
+            Belém – PA
+          </p>
 
-            <h1 className="!text-[1.75rem] !leading-snug font-extrabold text-white sm:!text-3xl md:!text-5xl">
-              Recebeu uma multa de trânsito?
-            </h1>
+          <h1 className="max-w-xl font-serif text-[2.35rem] font-semibold leading-[1.12] text-white sm:text-5xl md:text-[3.4rem]">
+            Recebeu uma multa de trânsito?
+          </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-gray-200 md:text-lg">
-              Atuação jurídica em Direito de Trânsito para análise de multas, notificações e
-              processos administrativos em Belém — incluindo DETRAN-PA e SEMOB/SEGBEL.
-            </p>
+          <p className="max-w-xl text-base leading-7 text-white/80 md:text-lg">
+            Atuação jurídica em Direito de Trânsito para análise de multas, notificações e
+            processos administrativos em Belém — incluindo DETRAN-PA e SEMOB/SEGBEL.
+          </p>
 
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={HOME_WHATSAPP_HREF}
               target="_blank"
               rel="noopener noreferrer"
               data-gtm={WHATSAPP_GTM_ATTR}
-              className={`${CTA_CLASS} min-h-[48px] w-full sm:w-auto`}
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#1f8f4e] px-7 text-base font-semibold text-white transition hover:bg-[#187a42]"
             >
               Enviar notificação pelo WhatsApp
             </a>
-
-            <p className="text-sm text-gray-400">
-              Cada caso deve ser analisado individualmente. O contato não gera obrigação.
-            </p>
-
-            <ul className="hidden grid-cols-1 gap-2.5 text-sm text-gray-200 sm:grid sm:text-base">
-              <li className="flex items-start gap-3">
-                <span className="mt-1 inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#fec655]/15 text-[#fec655]">
-                  ✓
-                </span>
-                <span>Análise de notificações e recursos administrativos</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="mt-1 inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#fec655]/15 text-[#fec655]">
-                  ✓
-                </span>
-                <span>DETRAN-PA, SEMOB/SEGBEL, suspensão da CNH e CNH provisória</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="mt-1 inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#fec655]/15 text-[#fec655]">
-                  ✓
-                </span>
-                <span>Atendimento em Belém pelo WhatsApp</span>
-              </li>
-            </ul>
           </div>
 
-          <div className="relative">
-            <div className="absolute -inset-4 rounded-[28px] bg-gradient-to-b from-[#fec655]/20 to-transparent blur-2xl" />
+          <p className="text-sm text-white/55">
+            Cada caso deve ser analisado individualmente. O contato não gera obrigação.
+          </p>
 
-            <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-white/5">
-              <div className="relative h-[200px] w-full overflow-hidden bg-blue-950/50 sm:h-[280px] md:h-[400px]">
-                <Image
-                  src={PROFISSIONAL.foto}
-                  alt={PROFISSIONAL.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-top"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-black/0 to-black/0" />
-              </div>
+          <ul className="mt-2 grid gap-3 border-t border-white/10 pt-5 text-sm text-white/80 sm:text-base">
+            <li className="flex items-start gap-3">
+              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#c6a15b]" />
+              <span>Análise de notificações e recursos administrativos</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#c6a15b]" />
+              <span>DETRAN-PA, SEMOB/SEGBEL, suspensão da CNH e CNH provisória</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#c6a15b]" />
+              <span>Atendimento em Belém pelo WhatsApp</span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="relative">
+          <div className="absolute -inset-3 rounded-[2rem] border border-[#c6a15b]/25" />
+          <div className="relative overflow-hidden rounded-[1.6rem] bg-[#182433]">
+            <div className="relative h-[280px] w-full sm:h-[360px] md:h-[460px]">
+              <Image
+                src={PROFISSIONAL.foto}
+                alt={PROFISSIONAL.alt}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 46vw"
+                className="object-cover object-top"
+              />
             </div>
-
-            <div className="mt-4 rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm md:mt-6 md:p-6">
-              <p className="text-lg font-extrabold text-white">{PROFISSIONAL.nome}</p>
-              <p className="text-sm font-semibold text-[#fec655]">
-                {PROFESSIONAL_ROLE}
-              </p>
+            <div className="border-t border-white/10 bg-[#f7f4ee] px-5 py-5 md:px-6">
+              <p className="font-serif text-xl text-[#142033]">{PROFISSIONAL.nome}</p>
+              <p className="mt-1 text-sm font-medium text-[#8a6a32]">{PROFESSIONAL_ROLE}</p>
               <a
                 href={HOME_WHATSAPP_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-gtm={WHATSAPP_GTM_ATTR}
-                className="mt-4 flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#25D366] px-6 py-3 font-bold text-white shadow-lg transition-all duration-200 hover:brightness-110"
+                className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#142033] px-6 text-sm font-semibold text-white transition hover:bg-[#1c2d46]"
               >
                 Enviar notificação para análise
               </a>
