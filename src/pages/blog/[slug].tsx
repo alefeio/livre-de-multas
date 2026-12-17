@@ -4,7 +4,7 @@ import { GetServerSideProps } from "next";
 import Head from "next/head";
 import Image from "next/image";
 import { Analytics } from "@vercel/analytics/next";
-import { FaCalendarAlt } from "react-icons/fa";
+import { FaCalendarAlt, FaWhatsapp } from "react-icons/fa";
 
 import { Menu as MenuComponent } from "components/Menu";
 import Footer from "components/Footer";
@@ -12,6 +12,9 @@ import { MenuData, LinkItem } from "../../types/index";
 import Blog from "components/Blog";
 import RelatedPosts, { RelatedPostItem } from "components/RelatedPosts";
 import { canonicalBlogSlug, syncBlogSlugs } from "../../lib/blogSlugSync";
+import { WHATSAPP_GTM_ATTR } from "../../lib/whatsapp";
+
+const ARTICLE_WHATSAPP_HREF = "https://wa.me/5591981006131";
 
 const prisma = new PrismaClient();
 
@@ -433,6 +436,28 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
               >
                 <div className="text-justify" dangerouslySetInnerHTML={{ __html: post.content }} />
               </article>
+
+              <div className="mt-8 border-t border-[#e4dccf] pt-6">
+                <p className="font-serif text-xl font-semibold text-[#142033] md:text-2xl">
+                  Quer falar sobre o seu caso?
+                </p>
+                <p className="mt-2 text-sm leading-6 text-[#3d4654] md:text-base">
+                  Atendimento especializado em Direito de Trânsito. Envie sua mensagem pelo WhatsApp.
+                </p>
+                <a
+                  href={ARTICLE_WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-gtm={WHATSAPP_GTM_ATTR}
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-6 py-3.5 text-base font-semibold text-white shadow-md transition hover:bg-[#187a42] sm:w-auto"
+                >
+                  <FaWhatsapp className="h-5 w-5" aria-hidden />
+                  Falar no WhatsApp
+                </a>
+                <p className="mt-3 text-xs leading-5 text-[#5c6570]">
+                  Cada caso deve ser analisado individualmente.
+                </p>
+              </div>
             </section>
 
             <RelatedPosts posts={relatedPosts} />
