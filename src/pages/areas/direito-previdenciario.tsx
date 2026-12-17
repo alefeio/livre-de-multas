@@ -6,10 +6,8 @@ import Head from 'next/head';
 import Image from 'next/image';
 import { MenuAlan as MenuComponent } from 'components/MenuAlan';
 import Footer from 'components/Footer';
-import WhatsAppButton from 'components/WhatsAppButton';
 import { MenuData, LinkItem } from '../../types/index';
 import { Analytics } from '@vercel/analytics/next';
-import WhatsAppButton2 from 'components/WhatsAppButton2';
 
 const prisma =
   (globalThis as any).prisma ||
@@ -407,8 +405,7 @@ export default function DireitoPrevidenciarioPage({ menu }: AreaPageProps) {
         </main>
 
         <Footer menuData={menu} />
-        <WhatsAppButton2 />
-      </div>
+</div>
     </>
   );
 }

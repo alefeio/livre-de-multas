@@ -6,6 +6,7 @@ import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 import "../styles/globals.css";
 import CookieBanner from "components/CookieBanner";
+import WhatsAppButton from "components/WhatsAppButton";
 
 function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
   const [mounted, setMounted] = useState(false);
@@ -47,6 +48,10 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
 
       <Component {...pageProps} />
       {mounted && <CookieBanner />}
+      {!router.pathname.startsWith("/admin") &&
+        !router.pathname.startsWith("/auth") && (
+          <WhatsAppButton href="https://wa.me/5591981006131" />
+        )}
 
       {/* ✅ Pixel noscript (global) */}
       <noscript>

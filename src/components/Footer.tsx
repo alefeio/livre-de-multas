@@ -214,7 +214,7 @@ export default function Footer({ menuData, whatsappHref }: MenuProps) {
                 Recurso SEMOB Belém
               </Link>
               <Link href="/advogado-transito-belem" className="text-white hover:text-[#fec655] transition">
-                Advogado de Trânsito
+                Direito de Trânsito
               </Link>
             </nav>
           </div>

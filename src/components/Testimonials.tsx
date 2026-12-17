@@ -1,5 +1,6 @@
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import { MdOutlineArrowBackIos, MdOutlineArrowForwardIos } from "react-icons/md";
+import { publicProfessionalCopy } from "lib/professionalIdentity";
 
 interface Testimonial {
   id: string;
@@ -191,7 +192,9 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
     if (isDragging) endDrag();
   }, [isDragging, endDrag]);
 
-  if (!testimonials || testimonials.length === 0) return null;
+  if (!testimonials || testimonials.length === 0) {
+    return <span id="depoimentos" className="block scroll-mt-36" aria-hidden="true" />;
+  }
 
   const pageCount = getPageCount(itemsToShow);
 
@@ -219,9 +222,7 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
 
   return (
     <>
-      <span id="depoimentos" className="my-16"></span>
-
-      <section className="relative overflow-hidden px-6 py-16 md:px-10 md:py-24">
+      <section id="depoimentos" className="relative scroll-mt-36 overflow-hidden px-6 py-16 md:px-10 md:py-24">
         {/* IMAGEM DE FUNDO */}
         <div className="absolute inset-0">
           <img
@@ -320,7 +321,7 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
                       <div className="text-gray-800 text-5xl leading-none font-serif">“</div>
 
                       <p className="text-gray-700 text-base italic leading-relaxed text-center mb-6 whitespace-pre-wrap">
-                        {t.content}
+                        {publicProfessionalCopy(t.content)}
                       </p>
 
                       <div className="text-gray-800 text-5xl leading-none font-serif rotate-180">“</div>

@@ -6,7 +6,6 @@ import Head from 'next/head';
 import Image from 'next/image';
 import { Menu as MenuComponent } from 'components/Menu';
 import Footer from 'components/Footer';
-import WhatsAppButton from 'components/WhatsAppButton';
 import { MenuData, LinkItem } from '../../types/index';
 import { Analytics } from '@vercel/analytics/next';
 import {
@@ -368,8 +367,7 @@ export default function DireitoBancarioPage({ menu }: AreaPageProps) {
         </main>
 
         <Footer menuData={menu} />
-        <WhatsAppButton />
-      </div>
+</div>
     </>
   );
 }

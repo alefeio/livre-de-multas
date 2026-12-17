@@ -1,7 +1,7 @@
 import { GetServerSideProps } from "next";
 import Head from "next/head";
-import WhatsAppButton from "../components/WhatsAppButton";
 import FAQ from "../components/FAQ";
+import Testimonials from "../components/Testimonials";
 import { Menu as MenuComponent } from "components/Menu";
 import Hero from "components/Hero";
 import { Analytics } from "@vercel/analytics/next";
@@ -14,9 +14,19 @@ import Blog from "components/Blog";
 import Contato from "components/Contato";
 import Footer from "components/Footer";
 import prisma from "../../lib/prisma";
+import { publicProfessionalCopy } from "lib/professionalIdentity";
+
+interface HomeTestimonial {
+  id: string;
+  name: string;
+  content: string;
+  type: string;
+  avatarUrl?: string;
+}
 
 interface HomeProps {
   menu: MenuData | null;
+  testimonials: HomeTestimonial[];
 }
 
 const HOME_FAQS = [
@@ -60,7 +70,10 @@ const HOME_FAQS = [
 
 export const getServerSideProps: GetServerSideProps<HomeProps> = async () => {
   try {
-    const menus = await prisma.menu.findMany();
+    const [menus, testimonials] = await Promise.all([
+      prisma.menu.findMany(),
+      prisma.testimonial.findMany({ orderBy: { createdAt: "desc" } }),
+    ]);
     const rawMenu = menus.length > 0 ? menus[0] : null;
 
     let formattedMenu: MenuData | null = null;
@@ -80,6 +93,17 @@ export const getServerSideProps: GetServerSideProps<HomeProps> = async () => {
     return {
       props: {
         menu: JSON.parse(JSON.stringify(formattedMenu)),
+        testimonials: JSON.parse(
+          JSON.stringify(
+            testimonials.map((item) => ({
+              id: item.id,
+              name: item.name,
+              content: publicProfessionalCopy(item.content),
+              type: item.type,
+              avatarUrl: item.avatarUrl ?? undefined,
+            }))
+          )
+        ),
       },
     };
   } catch (error) {
@@ -87,12 +111,13 @@ export const getServerSideProps: GetServerSideProps<HomeProps> = async () => {
     return {
       props: {
         menu: null,
+        testimonials: [],
       },
     };
   }
 };
 
-export default function Home({ menu }: HomeProps) {
+export default function Home({ menu, testimonials }: HomeProps) {
   const canonicalUrl = "https://www.livredemultasoficial.com.br/";
   const shareImage = "https://www.livredemultasoficial.com.br/images/banner03.png";
 
@@ -178,7 +203,7 @@ export default function Home({ menu }: HomeProps) {
           <HomeHowItWorks />
           <LandingConsequenceSection />
 
-          <span id="depoimentos" />
+          <Testimonials testimonials={testimonials} />
 
           <span id="faq" />
           <FAQ faqs={HOME_FAQS} />
@@ -232,8 +257,6 @@ export default function Home({ menu }: HomeProps) {
 
           <Footer menuData={menu} />
         </main>
-
-        <WhatsAppButton />
       </div>
     </>
   );

@@ -10,7 +10,6 @@ import {
 } from '../types/index';
 import { MenuInterno } from 'components/MenuInterno';
 import Footer from 'components/Footer';
-import WhatsAppButton from '../components/WhatsAppButton';
 import { Analytics } from '@vercel/analytics/next';
 
 const prisma = new PrismaClient();
@@ -140,8 +139,7 @@ const PoliticaDeCookies = ({ menu }: PoliticaDeCookiesProps) => {
                     </section>
                 </main>
                 <Footer menuData={menu} />
-                <WhatsAppButton />
-            </div>
+</div>
         </>
     );
 };

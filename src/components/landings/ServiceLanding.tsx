@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { Menu as MenuComponent } from "components/Menu";
 import Footer from "components/Footer";
-import WhatsAppButton from "components/WhatsAppButton";
 import FAQ from "components/FAQ";
 import Contato from "components/Contato";
 import LandingCampaignHeader from "components/landings/LandingCampaignHeader";
@@ -12,11 +11,16 @@ import LandingLegalFooter from "components/landings/LandingLegalFooter";
 import { MenuData } from "types/index";
 import { WHATSAPP_GTM_ATTR, whatsappLink } from "lib/whatsapp";
 import { ServiceLandingContent } from "lib/landingPages";
+import {
+  PROFESSIONAL_NAME,
+  PROFESSIONAL_PHOTO_ALT,
+  PROFESSIONAL_ROLE,
+} from "lib/professionalIdentity";
 
 const BASE_URL = "https://www.livredemultasoficial.com.br";
 const SHARE_IMAGE = `${BASE_URL}/images/banner03.png`;
 const ADDRESS = "Av. Gov. José Malcher, 153, sala 12, Nazaré, Belém – PA, 66035-065";
-const AUTHORITY_LINE = "Pablo Roberto · Advogado com atuação em Direito de Trânsito · Belém – PA";
+const AUTHORITY_LINE = `${PROFESSIONAL_NAME} · ${PROFESSIONAL_ROLE} · Belém – PA`;
 const PHONE_LABEL = "+55 91 98100-6131";
 
 const STEPS = [
@@ -68,7 +72,7 @@ function ProfessionalCard({ priority = false }: { priority?: boolean }) {
         <div className="relative h-[200px] w-full sm:h-[280px] md:h-[360px]">
           <Image
             src="/images/profissional.jpg"
-            alt="Pablo Roberto, advogado com atuação em Direito de Trânsito em Belém"
+            alt={PROFESSIONAL_PHOTO_ALT}
             fill
             priority={priority}
             sizes="(max-width: 768px) 100vw, 50vw"
@@ -77,8 +81,8 @@ function ProfessionalCard({ priority = false }: { priority?: boolean }) {
         </div>
       </div>
       <div className="mt-4 rounded-3xl border border-white/10 bg-white/5 p-5">
-        <p className="text-lg font-extrabold text-white">Pablo Roberto</p>
-        <p className="text-sm font-semibold text-[#fec655]">Advogado com atuação em Direito de Trânsito</p>
+        <p className="text-lg font-extrabold text-white">{PROFESSIONAL_NAME}</p>
+        <p className="text-sm font-semibold text-[#fec655]">{PROFESSIONAL_ROLE}</p>
         <p className="mt-2 text-sm text-gray-400">{ADDRESS}</p>
       </div>
     </>
@@ -320,8 +324,8 @@ export default function ServiceLanding({ menu, content, variant = "default" }: S
                   <ProfessionalCard />
                 </div>
                 <div className="mt-8 hidden text-center md:block">
-                  <p className="text-lg font-extrabold text-white">Pablo Roberto</p>
-                  <p className="text-sm font-semibold text-[#fec655]">Advogado com atuação em Direito de Trânsito</p>
+                  <p className="text-lg font-extrabold text-white">{PROFESSIONAL_NAME}</p>
+                  <p className="text-sm font-semibold text-[#fec655]">{PROFESSIONAL_ROLE}</p>
                   <address className="mt-2 not-italic text-sm text-gray-400">{ADDRESS}</address>
                   <p className="mt-1 text-sm text-gray-400">WhatsApp: {PHONE_LABEL}</p>
                 </div>
@@ -422,8 +426,6 @@ export default function ServiceLanding({ menu, content, variant = "default" }: S
             <Footer menuData={menu} whatsappHref={whatsappHref} />
           )}
         </main>
-
-        <WhatsAppButton href={whatsappHref} showSocial={!isFocused} />
       </div>
     </>
   );

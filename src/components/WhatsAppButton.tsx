@@ -1,8 +1,7 @@
 import { FaWhatsapp, FaInstagram, FaFacebook } from "react-icons/fa";
 import { WHATSAPP_GTM_ATTR } from "lib/whatsapp";
 
-const DEFAULT_WHATSAPP_HREF =
-  "https://wa.me/5591981006131?text=Ol%C3%A1!%20Estou%20entrando%20em%20contato%20atrav%C3%A9s%20do%20site.";
+const DEFAULT_WHATSAPP_HREF = "https://wa.me/5591981006131";
 
 type WhatsAppButtonProps = {
   href?: string;

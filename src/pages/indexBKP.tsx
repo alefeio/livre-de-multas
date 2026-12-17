@@ -3,7 +3,6 @@ import { PrismaClient } from '@prisma/client';
 import { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import HeroSlider from '../components/HeroSlider';
-import WhatsAppButton from '../components/WhatsAppButton';
 import Testimonials from '../components/Testimonials';
 import FAQ from '../components/FAQ';
 import Header from 'components/Header';
@@ -205,8 +204,7 @@ export default function Home({ banners, menu, testimonials, faqs, colecoes }: Ho
                     <FAQ faqs={faqs} />
                     <Footer menuData={menu} />
                 </main>
-                <WhatsAppButton />
-            </div>
+</div>
 
             {/* Modal de Saída */}
             {showExitModal && (

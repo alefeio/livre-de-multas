@@ -1,11 +1,16 @@
 import React from "react";
 import Image from "next/image";
 import { HOME_WHATSAPP_HREF, WHATSAPP_GTM_ATTR } from "lib/whatsapp";
+import {
+  PROFESSIONAL_NAME,
+  PROFESSIONAL_PHOTO_ALT,
+  PROFESSIONAL_ROLE,
+} from "lib/professionalIdentity";
 
 const PROFISSIONAL = {
-  nome: "Pablo Roberto",
+  nome: PROFESSIONAL_NAME,
   foto: "/images/profissional.jpg",
-  alt: "Pablo Roberto, advogado com atuação em Direito de Trânsito em Belém",
+  alt: PROFESSIONAL_PHOTO_ALT,
 };
 
 const CTA_CLASS =
@@ -94,7 +99,7 @@ export default function Hero() {
             <div className="mt-4 rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm md:mt-6 md:p-6">
               <p className="text-lg font-extrabold text-white">{PROFISSIONAL.nome}</p>
               <p className="text-sm font-semibold text-[#fec655]">
-                Advogado com atuação em Direito de Trânsito
+                {PROFESSIONAL_ROLE}
               </p>
               <a
                 href={HOME_WHATSAPP_HREF}

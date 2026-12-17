@@ -7,7 +7,6 @@ import { useMemo } from "react";
 
 import { Menu as MenuComponent } from "components/Menu";
 import Footer from "components/Footer";
-import WhatsAppButton from "components/WhatsAppButton";
 import FAQ from "components/FAQ";
 
 import { MenuData, LinkItem } from "../types/index";
@@ -708,8 +707,7 @@ export default function SuspensaoCnhPage({ menu }: PageProps) {
         </div>
 
         <Footer menuData={menu} />
-        <WhatsAppButton />
-      </div>
+</div>
     </>
   );
 }

@@ -8,10 +8,10 @@ import { FaCalendarAlt } from "react-icons/fa";
 
 import { Menu as MenuComponent } from "components/Menu";
 import Footer from "components/Footer";
-import WhatsAppButton from "components/WhatsAppButton";
 import { MenuData, LinkItem } from "../../types/index";
 import Blog from "components/Blog";
 import RelatedPosts, { RelatedPostItem } from "components/RelatedPosts";
+import { canonicalBlogSlug, syncBlogSlugs } from "../../lib/blogSlugSync";
 
 const prisma = new PrismaClient();
 
@@ -82,8 +82,19 @@ export const getServerSideProps: GetServerSideProps<BlogPageProps> = async (
   }
 
   try {
+    const slugMaps = await syncBlogSlugs(prisma);
+    const canonicalSlug = canonicalBlogSlug(postSlug, slugMaps);
+    if (canonicalSlug && canonicalSlug !== postSlug) {
+      return {
+        redirect: {
+          destination: `/blog/${canonicalSlug}`,
+          statusCode: 301,
+        },
+      };
+    }
+
     const post = await prisma.blog.findUnique({
-      where: { slug: postSlug },
+      where: { slug: canonicalSlug || postSlug },
       include: { items: true },
     });
 
@@ -101,7 +112,7 @@ export const getServerSideProps: GetServerSideProps<BlogPageProps> = async (
         id: link.id,
         text: link.text,
         url: link.url,
-        target: link.target ?? undefined,
+        ...(link.target ? { target: link.target } : {}),
       }));
 
       formattedMenu = {
@@ -235,7 +246,7 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
   }
 
   const canonicalUrl = `${BASE_URL}/blog/${post.slug}`;
-  const coverImage = post.items[0]?.img || "/images/blog-default-cover.jpg";
+  const coverImage = post.items[0]?.img || "/images/banner03.png";
   const ogImage = coverImage.startsWith("http") ? coverImage : `${BASE_URL}${coverImage.startsWith("/") ? "" : "/"}${coverImage}`;
   const metaDescription = truncateForMeta(
     post.metaDescription?.trim() ||
@@ -382,21 +393,20 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
                   </p>
                 </div>
 
-                {/* Imagem */}
+                {/* Imagem: mesmo padrão da lista (fill + área com altura), para a capa não colapsar */}
                 <div className="relative">
                   <div className="absolute -inset-4 rounded-[28px] bg-gradient-to-b from-[#fec655]/20 to-transparent blur-2xl" />
                   <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-white/5">
-                    <div className="relative w-full max-h-[420px] overflow-hidden">
+                    <div className="relative h-[240px] w-full overflow-hidden sm:h-[320px] md:h-[400px]">
                       <Image
                         src={coverImage}
                         alt={post.title}
-                        width={1200}
-                        height={900}
-                        className="h-full w-full object-cover object-top"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover object-center"
                         priority
                       />
                     </div>
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-black/0" />
                   </div>
                 </div>
               </div>
@@ -470,7 +480,6 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
         </div>
 
         <Footer menuData={menu} />
-        <WhatsAppButton />
       </div>
     </>
   );
