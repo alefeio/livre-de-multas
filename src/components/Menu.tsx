@@ -64,11 +64,7 @@ export function Menu({ menuData }: MenuProps) {
   return (
     <>
     <header
-      className={`fixed left-0 top-0 z-40 w-full border-b transition-colors duration-300 ${
-        isScrolled || menuOpen
-          ? "border-white/10 bg-[#101826]/95 backdrop-blur-md"
-          : "border-transparent bg-[#101826]/80 backdrop-blur-sm"
-      }`}
+      className="fixed left-0 top-0 z-40 w-full border-b border-white/10 bg-[#101826]"
     >
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 md:px-8">
         <Link href="/" aria-label="Página inicial" className="flex items-center gap-3">

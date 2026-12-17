@@ -222,7 +222,7 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
 
   return (
     <>
-      <section id="depoimentos" className="relative scroll-mt-28 overflow-hidden bg-[#101826] px-4 py-16 md:px-10 md:py-24">
+      <section id="depoimentos" className="relative scroll-mt-28 overflow-hidden bg-[#101826] px-4 pb-16 pt-24 md:px-10 md:pb-24 md:pt-28">
         <div className="absolute inset-0">
           <img
             src="/images/depoimentos.jpg"
@@ -266,7 +266,7 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
 
               <div
                 ref={carouselTrackRef}
-                className="flex gap-x-2 md:gap-x-6 w-full px-2 md:px-0 transition-transform duration-500 ease-in-out items-stretch"
+                className="flex w-full items-start gap-x-2 px-2 transition-transform duration-500 ease-in-out md:gap-x-6 md:px-0"
                 onTouchStart={handleTouchStart}
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
@@ -312,11 +312,11 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
 
                       <div className="font-serif text-4xl leading-none text-[#c6a15b]">“</div>
 
-                      <p className="mb-5 mt-2 text-center text-sm leading-7 text-[#3d4654] whitespace-pre-wrap md:text-base">
+                      <p className="mb-4 mt-2 text-center text-sm leading-7 text-[#3d4654] whitespace-pre-wrap md:text-base">
                         {publicProfessionalCopy(t.content)}
                       </p>
 
-                      <div className="mt-auto text-center">
+                      <div className="text-center">
                         <span className="block font-serif text-lg text-[#142033]">{t.name}</span>
                         {t.type && <span className="mt-1 block text-xs uppercase tracking-[0.14em] text-[#8a6a32]">{t.type}</span>}
                       </div>
