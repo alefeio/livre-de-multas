@@ -73,65 +73,63 @@ const Artigos: React.FC<ArtigosProps> = ({ limit, showVerTodos, perPage = 0 }) =
       : posts;
 
   return (
-    <section className="w-full bg-blue-950">
-      <div className="max-w-7xl mx-auto">
+    <section className="w-full">
+      <div className="mx-auto max-w-7xl">
 
         {/* Estados */}
         {loading && (
-          <p className="text-center text-white text-lg py-20">
+          <p className="py-20 text-center text-lg text-white/70">
             Carregando artigos…
           </p>
         )}
 
         {!loading && posts.length === 0 && (
-          <p className="text-center text-white text-lg py-20">
+          <p className="py-20 text-center text-lg text-white/70">
             Nenhum artigo publicado no momento.
           </p>
         )}
 
         {!loading && displayPosts.length > 0 && (
           <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {displayPosts.map((post) => (
               <article
                 key={post.id}
                 onClick={() => navigateToPost(post.slug)}
-                className="group bg-blue-950 border border-[#fec655]/20 rounded-2xl overflow-hidden shadow-lg cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
+                className="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#fbf8f3] transition hover:-translate-y-0.5"
               >
-                {/* Imagem */}
-                <div className="relative w-full h-60 overflow-hidden">
+                <div className="relative h-52 w-full overflow-hidden bg-[#182433]">
                   {post.items.length > 0 ? (
                     <Image
                       src={post.items[0].img}
                       alt={post.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="w-full h-full bg-[#111] flex items-center justify-center text-gray-500 text-sm">
+                    <div className="flex h-full w-full items-center justify-center text-sm text-white/50">
                       Sem imagem
                     </div>
                   )}
                 </div>
 
-                {/* Conteúdo */}
-                <div className="p-6 flex flex-col gap-4">
-                  <h3 className="text-xl md:text-2xl font-extrabold text-[#fec655] leading-snug line-clamp-2">
+                <div className="flex flex-col gap-3 p-5 md:p-6">
+                  <h3 className="line-clamp-2 font-serif text-xl font-semibold leading-snug !text-[#142033]">
                     {post.title}
                   </h3>
 
-                  <p className="text-gray-300 text-sm leading-relaxed line-clamp-3">
+                  <p className="line-clamp-3 text-sm leading-6 text-[#5c6570]">
                     {post.subtitle}
                   </p>
 
-                  <div className="pt-2">
+                  <div className="pt-1">
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
                         navigateToPost(post.slug);
                       }}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#fec655] hover:text-[#e0b66a] transition-colors"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#8a6a32] transition hover:text-[#142033]"
                     >
                       Ler artigo
                       <span className="text-lg leading-none">→</span>
@@ -146,7 +144,7 @@ const Artigos: React.FC<ArtigosProps> = ({ limit, showVerTodos, perPage = 0 }) =
             <div className="mt-12 flex justify-center">
               <Link
                 href="/blog"
-                className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-8 py-3 font-bold text-white shadow-lg transition hover:brightness-110"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 px-8 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Ver todos os artigos
               </Link>

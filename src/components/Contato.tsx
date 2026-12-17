@@ -32,7 +32,7 @@ export default function Contato({ pageSlug }: { pageSlug?: string }) {
             </div>
 
             {/* Título */}
-            <div className="relative z-10 flex flex-col items-center px-6 py-16 md:px-10 md:py-24">
+            <div className="relative z-10 flex flex-col items-center px-5 py-16 md:px-10 md:py-24">
                 {/* Formulário */}
                 <div className="w-full px-6">
                     <ContactForm pageSlug={pageSlug} />

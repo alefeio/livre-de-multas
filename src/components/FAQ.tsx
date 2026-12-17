@@ -28,63 +28,36 @@ export default function FAQ({ faqs }: FAQProps) {
   };
 
   return (
-    <section className="relative w-full bg-blue-950">
-      <div className="container mx-auto max-w-7xl relative z-10 flex flex-col items-center px-6 py-16 md:px-10 md:py-24">
-        <h2 className="mb-8 text-2xl font-extrabold leading-tight text-white md:mb-12 md:text-4xl">
-          <span className="text-[#fec655]">Perguntas frequentes</span>
-        </h2>
+    <section className="w-full bg-[#f7f4ee]">
+      <div className="mx-auto flex max-w-5xl flex-col px-5 py-16 md:px-10 md:py-24">
+        <div className="mb-10 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6a32]">Dúvidas</p>
+          <h2 className="mt-3 font-serif text-3xl font-semibold !text-[#142033] md:text-4xl">
+            Perguntas frequentes
+          </h2>
+        </div>
 
-        {/* GRID */}
-        <div className="grid grid-cols-1 px-2 md:px-6 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="divide-y divide-[#e4dccf] overflow-hidden rounded-2xl border border-[#e4dccf] bg-white">
           {list.map((faq, idx) => (
-            <div
-              key={faq.id}
-              className={`
-                                rounded-2xl
-                                border
-                                transition-all
-                                duration-300
-                                bg-white
-                                ${open === idx
-                  ? "border-[#fec655]"
-                  : "border-[#fec655]/30"}
-                            `}
-            >
-              {/* PERGUNTA */}
+            <div key={faq.id}>
               <button
                 onClick={() => toggleOpen(idx)}
-                className="
-                                    w-full
-                                    flex
-                                    items-center
-                                    justify-between
-                                    text-left
-                                    p-6
-                                    focus:outline-none
-                                "
+                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left md:px-6"
               >
-                <span className="text-sm md:text-base font-semibold text-gray-900">
+                <span className="font-serif text-base text-[#142033] md:text-lg">
                   {faq.pergunta}
                 </span>
-
-                <span className="text-[#fec655] text-lg ml-4">
+                <span className="text-[#8a6a32]">
                   {open === idx ? <FaMinus /> : <FaPlus />}
                 </span>
               </button>
 
-              {/* RESPOSTA */}
               <div
-                className={`
-                                    overflow-hidden
-                                    transition-all
-                                    duration-300
-                                    ease-in-out
-                                    ${open === idx
-                    ? "max-h-96 opacity-100 px-6 pb-6"
-                    : "max-h-0 opacity-0 px-6"}
-                                `}
+                className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                  open === idx ? "max-h-96 px-5 pb-5 opacity-100 md:px-6" : "max-h-0 px-5 opacity-0 md:px-6"
+                }`}
               >
-                <p className="text-gray-700 text-sm leading-relaxed">
+                <p className="text-sm leading-7 text-[#4d5563] md:text-base">
                   {faq.resposta}
                 </p>
               </div>

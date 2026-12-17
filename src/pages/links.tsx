@@ -45,7 +45,7 @@ export default function LinksPage() {
   const description =
     "Fale com o escritório Livre de Multas Oficial - Especialista em Direito de Trânsito. Atendimento via WhatsApp, acesso ao site e redes sociais. Atuação em diversas áreas do Direito, com orientação técnica e humanizada.";
   const keywords =
-    "Livre de Multas Oficial - Especialista em Direito de Trânsito, advogado em Belém, escritório de advocacia Belém, direito previdenciário Belém, direito civil Belém, direito do trabalho Belém, direito empresarial Belém, direito de família Belém, direito do consumidor Belém, direito bancário Belém, direito tributário Belém, direito digital Belém, direito da saúde Belém, advogado TEA Belém";
+    "Livre de Multas Oficial - Especialista em Direito de Trânsito, Direito de Trânsito em Belém, recurso de multa Belém, DETRAN-PA, SEMOB Belém";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -66,7 +66,7 @@ export default function LinksPage() {
   };
 
   const primaryCta = buildWhatsAppLink(
-    "Olá! Gostaria de falar com um advogado do escritório Livre de Multas Oficial - Especialista em Direito de Trânsito. Pode me orientar, por favor?"
+    "Olá! Gostaria de falar com a Livre de Multas Oficial - Especialista em Direito de Trânsito. Pode me orientar, por favor?"
   );
 
   const areasCta = buildWhatsAppLink(

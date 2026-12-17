@@ -117,16 +117,15 @@ export default function Footer({ menuData, whatsappHref }: MenuProps) {
   }, []);
 
   return (
-    <footer className="bg-blue-950 text-gray-300">
-      {/* Faixa CTA */}
+    <footer className="bg-[#0c1420] text-white/70">
       <div className="border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-12">
+        <div className="mx-auto max-w-7xl px-4 py-12 md:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-white text-xl md:text-2xl font-extrabold leading-tight">
+              <p className="font-serif text-2xl text-white md:text-3xl">
                 Não encontrou o que procura?
               </p>
-              <p className="text-gray-300 mt-1">
+              <p className="mt-2 text-white/65">
                 Fale com a nossa equipe e esclareça suas dúvidas.
               </p>
             </div>
@@ -136,7 +135,7 @@ export default function Footer({ menuData, whatsappHref }: MenuProps) {
               target="_blank"
               rel="noopener noreferrer"
               data-gtm={WHATSAPP_GTM_ATTR}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3 font-bold text-white shadow-lg transition hover:brightness-110"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-6 text-sm font-semibold text-white transition hover:bg-[#187a42]"
             >
               <FaWhatsapp />
               Falar no WhatsApp
@@ -152,7 +151,7 @@ export default function Footer({ menuData, whatsappHref }: MenuProps) {
           <div className="flex flex-col items-start space-y-4">
             <div className="flex items-center gap-3">
               {logoUrl ? (
-                <div className="relative h-40 w-44">
+                <div className="relative h-20 w-20">
                   <Image src={logoUrl} alt="Livre de Multas" fill className="object-contain" />
                 </div>
               ) : (
@@ -168,7 +167,7 @@ export default function Footer({ menuData, whatsappHref }: MenuProps) {
 
           {/* Coluna 2: Menu dinâmico (do banco via menuData) */}
           <div className="flex flex-col items-start">
-            <h4 className="text-[#fec655] text-lg font-bold mb-4">Menu</h4>
+            <h4 className="mb-4 font-serif text-lg text-[#e4c98a]">Menu</h4>
 
             {menuLinks.length === 0 ? (
               <p className="text-sm text-gray-400">Menu indisponível no momento.</p>
@@ -205,7 +204,7 @@ export default function Footer({ menuData, whatsappHref }: MenuProps) {
                 })}
               </nav>
             )}
-            <h4 className="text-[#fec655] text-lg font-bold mb-3 mt-8">Atendimento</h4>
+            <h4 className="mb-3 mt-8 font-serif text-lg text-[#e4c98a]">Atendimento</h4>
             <nav className="flex flex-col gap-3 text-sm" aria-label="Páginas de atendimento">
               <Link href="/recurso-multa-detran-pa" className="text-white hover:text-[#fec655] transition">
                 Recurso DETRAN-PA
@@ -214,14 +213,14 @@ export default function Footer({ menuData, whatsappHref }: MenuProps) {
                 Recurso SEMOB Belém
               </Link>
               <Link href="/advogado-transito-belem" className="text-white hover:text-[#fec655] transition">
-                Advogado de Trânsito
+                Direito de Trânsito
               </Link>
             </nav>
           </div>
 
           {/* Coluna 3: Últimos posts (dinâmico) */}
           <div className="flex flex-col items-start">
-            <h4 className="text-[#fec655] text-lg font-bold mb-4">Últimos posts</h4>
+            <h4 className="mb-4 font-serif text-lg text-[#e4c98a]">Últimos posts</h4>
 
             {loading ? (
               <p className="text-sm text-gray-400">Carregando posts...</p>
@@ -257,7 +256,7 @@ export default function Footer({ menuData, whatsappHref }: MenuProps) {
 
           {/* Coluna 4: Contato */}
           <div className="flex flex-col items-start">
-            <h4 className="text-[#fec655] text-lg font-bold mb-4">Contato</h4>
+            <h4 className="mb-4 font-serif text-lg text-[#e4c98a]">Contato</h4>
 
             <div className="space-y-3 text-sm">
               <a

@@ -10,6 +10,9 @@ import {
     LinkItem
 } from '../types/index';
 import { useState } from 'react';
+import { Menu as MenuComponent } from 'components/Menu';
+import Contato from 'components/Contato';
+import Footer from 'components/Footer';
 
 // FUNÇÃO SLUGIFY
 function slugify(text: string): string {
@@ -106,7 +109,7 @@ export const getServerSideProps: GetServerSideProps<HomePageProps> = async () =>
     }
 };
 
-export default function PageContato() {
+export default function PageContato({ menu }: { menu?: MenuData | null }) {
     // Endereço: Av. Gov. José Malcher, 153 - Nazaré, Belém - PA, 66035-065, sala 12
     const address = "Av. Gov. José Malcher, 153 - Nazaré, Belém - PA, 66035-065, sala 12";
 
@@ -171,19 +174,22 @@ export default function PageContato() {
                 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
             </Head>
 
-            <section className="bg-white">
-                <div className="relative z-10 flex flex-col items-center px-6 py-16 md:px-10 md:py-24">
-                    <h1 className="text-3xl font-extrabold leading-tight text-blue-950 md:text-5xl">
+            {menu !== undefined ? (
+            <div className="min-h-screen bg-[#101826] pt-24">
+                <MenuComponent menuData={menu} />
+                <Contato pageSlug="contato" />
+            <section className="bg-[#f7f4ee]">
+                <div className="relative z-10 flex flex-col items-center px-5 py-16 md:px-10 md:py-24">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6a32]">Belém</p>
+                    <h1 className="mt-3 font-serif text-3xl font-semibold !text-[#142033] md:text-5xl">
                         Onde Estamos
                     </h1>
 
-                    {/* Endereço */}
-                    <p className="text-gray-600 text-lg mb-10">
+                    <p className="mb-10 mt-4 text-center text-lg leading-7 text-[#4d5563]">
                         {address}
                     </p>
 
-                    {/* MAPA */}
-                    <div className="relative w-full max-w-4xl mx-auto shadow-2xl rounded-3xl overflow-hidden border border-gray-200 bg-white">
+                    <div className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-[#e4dccf] bg-white">
                         <div className="w-full" style={{ paddingBottom: '56.25%' }}>
                             <iframe
                                 title="Localização do Escritório Livre de Multas"
@@ -200,6 +206,35 @@ export default function PageContato() {
 
                 </div>
             </section>
+                <Footer menuData={menu} />
+            </div>
+            ) : (
+            <section className="bg-[#f7f4ee]">
+                <div className="relative z-10 flex flex-col items-center px-5 py-16 md:px-10 md:py-24">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6a32]">Belém</p>
+                    <h2 className="mt-3 font-serif text-3xl font-semibold !text-[#142033] md:text-5xl">
+                        Onde Estamos
+                    </h2>
+                    <p className="mb-10 mt-4 text-center text-lg leading-7 text-[#4d5563]">
+                        {address}
+                    </p>
+                    <div className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-[#e4dccf] bg-white">
+                        <div className="w-full" style={{ paddingBottom: "56.25%" }}>
+                            <iframe
+                                title="Localização do Escritório Livre de Multas"
+                                src={mapEmbedUrl}
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0, position: "absolute", top: 0, left: 0 }}
+                                allowFullScreen
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            )}
         </>
     );
 }

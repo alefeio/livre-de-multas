@@ -17,6 +17,33 @@ const nextConfig = {
       },
     ],
   },
+
+  async redirects() {
+    return [
+      {
+        source: '/',
+        has: [{ type: 'host', value: 'livre-de-multas.vercel.app' }],
+        destination: 'https://www.livredemultasoficial.com.br/',
+        statusCode: 301,
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'livre-de-multas.vercel.app' }],
+        destination: 'https://www.livredemultasoficial.com.br/:path*',
+        statusCode: 301,
+      },
+    ];
+  },
+
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'livre-de-multas.vercel.app' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
   
   // Configuração para o Webpack tradicional
   webpack: (config, { isServer }) => {

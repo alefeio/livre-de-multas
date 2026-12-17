@@ -14,37 +14,39 @@ const SITUATIONS = [
 
 export default function LandingProblemSection() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#070a0f] py-12 md:py-20" id="multas">
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 md:px-10">
-        <div className="mx-auto mb-8 max-w-3xl text-center md:mb-12">
-          <h2 className="text-2xl font-extrabold leading-tight text-white md:text-4xl">
+    <section className="bg-[#f7f4ee] py-16 md:py-24" id="multas">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-10">
+        <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6a32]">Atendimento</p>
+          <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight !text-[#142033] md:text-4xl">
             Recebeu uma notificação ou precisa recorrer de uma multa?
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-gray-300 md:text-lg">
+          <p className="mt-4 text-base leading-7 text-[#4d5563] md:text-lg">
             Atendimento jurídico em Direito de Trânsito para análise de notificações e recursos
             administrativos, inclusive junto ao DETRAN-PA e à SEMOB/SEGBEL em Belém.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {SITUATIONS.map((item) => (
-            <div
+            <article
               key={item.title}
-              className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm"
+              className="rounded-2xl border border-[#e4dccf] bg-white p-5 shadow-[0_10px_30px_rgba(20,32,51,0.04)]"
             >
-              <p className="text-base font-semibold text-white">{item.title}</p>
-              <p className="mt-1 text-sm text-gray-400">{item.detail}</p>
-            </div>
+              <span className="mb-4 block h-px w-8 bg-[#c6a15b]" />
+              <h3 className="font-serif text-lg font-semibold !text-[#142033]">{item.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#5c6570]">{item.detail}</p>
+            </article>
           ))}
         </div>
 
-        <div className="mt-8 text-center md:mt-10">
+        <div className="mt-10 text-center">
           <a
             href={HOME_WHATSAPP_HREF}
             target="_blank"
             rel="noopener noreferrer"
             data-gtm={WHATSAPP_GTM_ATTR}
-            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#25D366] px-8 py-3 font-bold text-white shadow-lg transition hover:brightness-110 sm:w-auto"
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#142033] px-8 text-sm font-semibold text-white transition hover:bg-[#1c2d46] sm:w-auto"
           >
             Enviar notificação pelo WhatsApp
           </a>

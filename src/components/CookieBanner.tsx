@@ -55,7 +55,7 @@ const CookieBanner = () => {
   return (
     <div
       ref={bannerRef}
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/15 bg-gray-900 text-white shadow-[0_-4px_16px_rgba(0,0,0,0.25)]"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#0c1420] text-white"
       role="dialog"
       aria-label="Aviso de cookies"
     >
@@ -77,7 +77,7 @@ const CookieBanner = () => {
           <button
             type="button"
             onClick={handleAcceptCookies}
-            className="min-h-[40px] rounded-md bg-blue-950 px-3 text-xs text-white hover:bg-blue-900 focus:outline-none sm:px-4 sm:text-sm"
+            className="min-h-[40px] rounded-full bg-[#1f8f4e] px-3 text-xs font-semibold text-white hover:bg-[#187a42] focus:outline-none sm:px-4 sm:text-sm"
           >
             Aceitar
           </button>

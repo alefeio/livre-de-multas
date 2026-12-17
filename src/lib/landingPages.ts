@@ -91,12 +91,12 @@ export const LANDING_DETRAN: ServiceLandingContent = {
   ],
   relatedLinks: [
     { href: "/recurso-multa-semob-belem", label: "Recurso de multa da SEMOB em Belém" },
-    { href: "/advogado-transito-belem", label: "Advogado de trânsito em Belém" },
+    { href: "/advogado-transito-belem", label: "Direito de Trânsito em Belém" },
     { href: "/multa-cnh-provisoria", label: "Multa na CNH provisória" },
   ],
   blogLinks: [
     {
-      href: "/blog/defesa-de-autuao-no-detran-pa-o-que-revisar-na-notificao-antes-de-recorrer",
+      href: "/blog/defesa-de-autuacao-no-detran-pa-o-que-revisar-na-notificacao-antes-de-recorrer",
       label: "O que revisar na notificação do DETRAN-PA",
     },
   ],
@@ -163,12 +163,12 @@ export const LANDING_SEMOB: ServiceLandingContent = {
   ],
   relatedLinks: [
     { href: "/recurso-multa-detran-pa", label: "Recurso de multa no DETRAN-PA" },
-    { href: "/advogado-transito-belem", label: "Advogado de trânsito em Belém" },
+    { href: "/advogado-transito-belem", label: "Direito de Trânsito em Belém" },
     { href: "/", label: "Página inicial" },
   ],
   blogLinks: [
     {
-      href: "/blog/como-recorrer-de-multa-da-semob-em-belm-documentos-prazos-e-etapas",
+      href: "/blog/como-recorrer-de-multa-da-semob-em-belem-documentos-prazos-e-etapas",
       label: "Documentos e etapas do recurso SEMOB em Belém",
     },
   ],
@@ -177,11 +177,11 @@ export const LANDING_SEMOB: ServiceLandingContent = {
 
 export const LANDING_ADVOGADO: ServiceLandingContent = {
   slug: "advogado-transito-belem",
-  breadcrumbLabel: "Advogado de Trânsito",
-  title: "Advogado de Trânsito em Belém | Direito de Trânsito | Livre de Multas",
+  breadcrumbLabel: "Direito de Trânsito",
+  title: "Direito de Trânsito em Belém | Livre de Multas",
   description:
-    "Advogado de trânsito em Belém para análise de multas, defesa administrativa e recursos. DETRAN-PA, SEMOB/SEGBEL e processos de CNH. Envie seu caso pelo WhatsApp.",
-  h1: "Advogado de Trânsito em Belém",
+    "Atendimento especializado em Direito de Trânsito em Belém para análise de multas, defesa administrativa e recursos. DETRAN-PA, SEMOB/SEGBEL e processos de CNH. Envie seu caso pelo WhatsApp.",
+  h1: "Direito de Trânsito em Belém",
   subtitle:
     "Atendimento jurídico em Direito de Trânsito para análise de multas, notificações e processos administrativos em Belém.",
   badge: "Direito de Trânsito",
@@ -214,9 +214,9 @@ export const LANDING_ADVOGADO: ServiceLandingContent = {
   faqs: [
     {
       id: "adv-faq-1",
-      pergunta: "Vocês atendem como advogado de trânsito em Belém?",
+      pergunta: "Vocês oferecem atendimento especializado em Direito de Trânsito em Belém?",
       resposta:
-        "Sim. O atendimento é jurídico em Direito de Trânsito, em Belém – PA, com análise de multas, notificações e processos administrativos.",
+        "Sim. O atendimento é especializado em Direito de Trânsito, em Belém – PA, com análise de multas, notificações e processos administrativos.",
     },
     {
       id: "adv-faq-2",
@@ -245,9 +245,9 @@ export const LANDING_ADVOGADO: ServiceLandingContent = {
   ],
   blogLinks: [
     {
-      href: "/blog/advogado-de-trnsito-em-belm-quando-procurar-ajuda-para-recorrer-uma-multa",
+      href: "/blog/advogado-de-transito-em-belem-quando-procurar-ajuda-para-recorrer-uma-multa",
       label: "Quando procurar ajuda para recorrer uma multa",
     },
   ],
-  serviceType: "Advocacia em Direito de Trânsito em Belém",
+  serviceType: "Atendimento especializado em Direito de Trânsito em Belém",
 };

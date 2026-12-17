@@ -1,5 +1,4 @@
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { LinkItem } from "../types";
@@ -17,7 +16,6 @@ export function Menu({ menuData }: MenuProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { data: session, status } = useSession();
-  const router = useRouter();
 
   useEffect(() => {
     setMounted(true);
@@ -26,10 +24,10 @@ export function Menu({ menuData }: MenuProps) {
   useEffect(() => {
     if (!mounted) return;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 24);
     };
     window.addEventListener("scroll", handleScroll);
-    handleScroll(); // alinha estado com scroll atual
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, [mounted]);
 
@@ -47,105 +45,89 @@ export function Menu({ menuData }: MenuProps) {
 
   const { logoUrl, links } = menuData;
 
-  const authButton = !mounted ? null : status === "loading" ? (
-    <span className="text-white/70">Carregando...</span>
-  ) : (
-    session && (
-      <Link
-        href="/admin"
-        onClick={() => setMenuOpen(false)}
-        className="relative flex items-center gap-1 text-white hover:text-[#fec655] transition-colors duration-300 group"
-      >
-        <MdAccountCircle className="w-5 h-5 text-white" />
-        Minha Conta
-        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#fec655] transition-all duration-300 group-hover:w-full" />
-      </Link>
-    )
-  );
+  const authButton =
+    !mounted ? null : status === "loading" ? (
+      <span className="text-sm text-white/60">Carregando...</span>
+    ) : (
+      session && (
+        <Link
+          href="/admin"
+          onClick={() => setMenuOpen(false)}
+          className="inline-flex items-center gap-1 text-sm font-medium text-white/90 hover:text-[#e4c98a]"
+        >
+          <MdAccountCircle className="h-5 w-5" />
+          Minha Conta
+        </Link>
+      )
+    );
 
   return (
+    <>
     <header
-      className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${isScrolled ? "bg-blue-950/90 py-3 shadow-lg" : "py-3 md:py-4"
-        }`}
+      className="fixed left-0 top-0 z-40 w-full border-b border-white/10 bg-[#101826]"
     >
-      <div className={`max-w-7xl mx-auto flex px-4 md:px-8 ${
-              isScrolled ? "items-center justify-between" : "items-center justify-between"
-            }`}>
-        {/* Logo — menor no topo (scroll inativo); igual ao scrolled após rolar */}
-        <Link href="/" aria-label="Página inicial" className="flex items-center justify-center">
+      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 md:px-8">
+        <Link href="/" aria-label="Página inicial" className="flex items-center gap-3">
           <img
             src={logoUrl || "/images/logo.png"}
             alt="Livre de Multas Oficial"
-            className={`transition-all duration-300 ${
-              isScrolled ? "w-14 sm:w-14 2xl:w-24" : "w-14 sm:w-20 md:w-28 2xl:w-32"
-            }`}
+            className="h-12 w-12 object-contain md:h-14 md:w-14"
           />
-          {/* <h1 className={`${
-              isScrolled ? "text-xl" : "text-3xl"
-            }`}>LIVRE DE MULTAS</h1>
-          <div className={`bg-[#28334f] w-full p-1 text-center ${
-              isScrolled ? "hidden" : ""
-            }`}>
-            <span className="text-white text-xs">ESPECIALISTA EM DIREITO DE TRÂNSITO</span>
-          </div> */}
+          <span className="hidden leading-tight sm:block">
+            <span className="block font-serif text-lg text-white">Livre de Multas</span>
+            <span className="block text-[11px] uppercase tracking-[0.16em] text-[#e4c98a]">
+              Direito de Trânsito
+            </span>
+          </span>
         </Link>
 
-        {/* Navegação Desktop */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden items-center gap-7 md:flex">
           {links.map(({ text, url, target }) => (
             <Link
               key={url}
               href={url}
               target={target}
               onClick={() => setMenuOpen(false)}
-              className="relative font-light antialiased text-white hover:text-[#fec655] transition-colors duration-300 group"
+              className="text-sm font-medium tracking-wide text-white/85 transition hover:text-[#e4c98a]"
             >
               {text}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#fec655] transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
           {authButton}
+          <a
+            href="https://wa.me/5591981006131"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center rounded-full bg-[#1f8f4e] px-4 text-sm font-semibold text-white transition hover:bg-[#187a42]"
+          >
+            WhatsApp
+          </a>
         </nav>
 
-        {/* Botão Mobile */}
         <button
           aria-label="Abrir menu"
           onClick={() => setMenuOpen((v) => !v)}
-          className="md:hidden flex items-center justify-center p-2 rounded-md bg-blue-950 border border-[#fec655]/40 hover:border-[#fec655] transition-colors"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white md:hidden"
         >
-          {menuOpen ? (
-            <MdClose className="w-6 h-6 text-white" />
-          ) : (
-            <MdMenu className="w-6 h-6 text-white" />
-          )}
+          {menuOpen ? <MdClose className="h-6 w-6" /> : <MdMenu className="h-6 w-6" />}
         </button>
       </div>
+    </header>
 
-      {/* Menu Mobile */}
       <nav
-        className={`fixed inset-0 z-50 bg-blue-950 md:hidden transform transition-transform duration-300 ease-in-out ${menuOpen ? "translate-x-0" : "translate-x-full"
-          }`}
+        className={`fixed inset-x-0 top-[4.5rem] bottom-0 z-50 md:hidden ${
+          menuOpen ? "block" : "hidden"
+        }`}
+        style={{ backgroundColor: "#101826" }}
       >
-        {/* Fechar */}
-        <div className="flex justify-end p-6">
-          <button
-            onClick={() => setMenuOpen(false)}
-            aria-label="Fechar menu"
-            className="p-2 rounded-md border border-[#fec655]/40 hover:border-[#fec655] transition-colors"
-          >
-            <MdClose className="w-6 h-6 text-white" />
-          </button>
-        </div>
-
-        {/* Links */}
-        <ul className="flex flex-col gap-4 px-6 pb-10 text-white text-lg list-none">
+        <ul className="flex list-none flex-col px-6 py-4 text-lg text-white">
           {links.map(({ text, url, target }) => (
             <li key={url}>
               <Link
                 href={url}
                 target={target}
                 onClick={() => setMenuOpen(false)}
-                className="block py-4 border-b border-white/10 hover:text-[#fec655] transition-colors"
+                className="block border-b border-white/10 py-4 text-white hover:text-[#e4c98a]"
               >
                 {text}
               </Link>
@@ -157,15 +139,25 @@ export function Menu({ menuData }: MenuProps) {
               <Link
                 href="/admin"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-2 py-4 hover:text-[#fec655] transition-colors"
+                className="flex items-center gap-2 py-4 text-white hover:text-[#e4c98a]"
               >
-                <MdAccountCircle className="w-5 h-5 text-white" />
+                <MdAccountCircle className="h-5 w-5" />
                 Minha Conta
               </Link>
             </li>
           )}
+          <li className="pt-6">
+            <a
+              href="https://wa.me/5591981006131"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#1f8f4e] font-semibold text-white"
+            >
+              WhatsApp
+            </a>
+          </li>
         </ul>
       </nav>
-    </header>
+    </>
   );
 }

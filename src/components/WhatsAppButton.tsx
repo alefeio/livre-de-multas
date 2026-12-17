@@ -1,8 +1,7 @@
 import { FaWhatsapp, FaInstagram, FaFacebook } from "react-icons/fa";
 import { WHATSAPP_GTM_ATTR } from "lib/whatsapp";
 
-const DEFAULT_WHATSAPP_HREF =
-  "https://wa.me/5591981006131?text=Ol%C3%A1!%20Estou%20entrando%20em%20contato%20atrav%C3%A9s%20do%20site.";
+const DEFAULT_WHATSAPP_HREF = "https://wa.me/5591981006131";
 
 type WhatsAppButtonProps = {
   href?: string;
@@ -23,7 +22,7 @@ export default function WhatsAppButton({ href, showSocial = true }: WhatsAppButt
             href="https://www.facebook.com/profile.php?id=61552915675746"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex z-10 bg-blue-600 text-textcolor-50 hover:bg-blue-700 text-white rounded-full shadow-lg p-3 font-bold text-lg transition"
+            className="z-10 hidden h-12 w-12 items-center justify-center rounded-full bg-[#142033] text-white shadow-[0_8px_24px_rgba(0,0,0,0.22)] ring-1 ring-white/15 transition hover:bg-[#1c2d46] md:inline-flex"
           >
             <FaFacebook className="w-7 h-7 text-primary-default" />
           </a>
@@ -32,7 +31,7 @@ export default function WhatsAppButton({ href, showSocial = true }: WhatsAppButt
             href="https://www.instagram.com/livredemultasoficial"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex z-10 bg-pink-600 text-textcolor-50 hover:bg-pink-700 text-white rounded-full shadow-lg p-3 font-bold text-lg transition"
+            className="z-10 hidden h-12 w-12 items-center justify-center rounded-full bg-[#142033] text-white shadow-[0_8px_24px_rgba(0,0,0,0.22)] ring-1 ring-white/15 transition hover:bg-[#1c2d46] md:inline-flex"
           >
             <FaInstagram className="w-7 h-7 text-primary-default" />
           </a>
@@ -44,7 +43,7 @@ export default function WhatsAppButton({ href, showSocial = true }: WhatsAppButt
         target="_blank"
         rel="noopener noreferrer"
         data-gtm={WHATSAPP_GTM_ATTR}
-        className="bg-green-600 text-textcolor-50 hover:bg-green-700 text-white rounded-full shadow-lg p-3 font-bold text-lg transition"
+        className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#1f8f4e] text-white shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition hover:bg-[#187a42]"
         aria-label="Falar no WhatsApp"
       >
         <FaWhatsapp className="w-7 h-7 text-primary-default" />

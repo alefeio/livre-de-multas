@@ -8,10 +8,10 @@ import { FaCalendarAlt } from "react-icons/fa";
 
 import { Menu as MenuComponent } from "components/Menu";
 import Footer from "components/Footer";
-import WhatsAppButton from "components/WhatsAppButton";
 import { MenuData, LinkItem } from "../../types/index";
 import Blog from "components/Blog";
 import RelatedPosts, { RelatedPostItem } from "components/RelatedPosts";
+import { canonicalBlogSlug, syncBlogSlugs } from "../../lib/blogSlugSync";
 
 const prisma = new PrismaClient();
 
@@ -82,8 +82,19 @@ export const getServerSideProps: GetServerSideProps<BlogPageProps> = async (
   }
 
   try {
+    const slugMaps = await syncBlogSlugs(prisma);
+    const canonicalSlug = canonicalBlogSlug(postSlug, slugMaps);
+    if (canonicalSlug && canonicalSlug !== postSlug) {
+      return {
+        redirect: {
+          destination: `/blog/${canonicalSlug}`,
+          statusCode: 301,
+        },
+      };
+    }
+
     const post = await prisma.blog.findUnique({
-      where: { slug: postSlug },
+      where: { slug: canonicalSlug || postSlug },
       include: { items: true },
     });
 
@@ -101,7 +112,7 @@ export const getServerSideProps: GetServerSideProps<BlogPageProps> = async (
         id: link.id,
         text: link.text,
         url: link.url,
-        target: link.target ?? undefined,
+        ...(link.target ? { target: link.target } : {}),
       }));
 
       formattedMenu = {
@@ -235,7 +246,7 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
   }
 
   const canonicalUrl = `${BASE_URL}/blog/${post.slug}`;
-  const coverImage = post.items[0]?.img || "/images/blog-default-cover.jpg";
+  const coverImage = post.items[0]?.img || "/images/banner03.png";
   const ogImage = coverImage.startsWith("http") ? coverImage : `${BASE_URL}${coverImage.startsWith("/") ? "" : "/"}${coverImage}`;
   const metaDescription = truncateForMeta(
     post.metaDescription?.trim() ||
@@ -325,7 +336,7 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
         <MenuComponent menuData={menu} />
 
         {/* ✅ Resolve a sobreposição do título pelo header fixo */}
-        <div className="relative pt-56 sm:pt-64 2xl:pt-80">
+        <div className="relative pt-28 md:pt-32">
           {/* Fundo premium (igual páginas internas) */}
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[#fec655]/10 blur-3xl" />
@@ -334,7 +345,7 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
 
           <main className="relative py-8 md:py-12">
             {/* HERO (card premium com imagem) */}
-            <header className="relative overflow-hidden border border-white/10 bg-white/5 shadow-2xl backdrop-blur-sm">
+            <header className="relative mx-auto max-w-7xl overflow-hidden px-4">
               <div className="absolute inset-0 pointer-events-none">
                 <div className="absolute -left-24 top-10 h-64 w-64 rounded-full bg-[#fec655]/10 blur-3xl" />
                 <div className="absolute -right-24 bottom-[-40px] h-64 w-64 rounded-full bg-white/5 blur-3xl" />
@@ -352,7 +363,7 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
                     </span>
                   </div>
 
-                  <h1 className="mt-4 text-3xl font-extrabold leading-tight md:text-5xl">
+                  <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight md:text-5xl">
                     {post.title}
                   </h1>
 
@@ -382,45 +393,42 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
                   </p>
                 </div>
 
-                {/* Imagem */}
+                {/* Imagem: mesmo padrão da lista (fill + área com altura), para a capa não colapsar */}
                 <div className="relative">
                   <div className="absolute -inset-4 rounded-[28px] bg-gradient-to-b from-[#fec655]/20 to-transparent blur-2xl" />
                   <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-white/5">
-                    <div className="relative w-full max-h-[420px] overflow-hidden">
+                    <div className="relative h-[240px] w-full overflow-hidden sm:h-[320px] md:h-[400px]">
                       <Image
                         src={coverImage}
                         alt={post.title}
-                        width={1200}
-                        height={900}
-                        className="h-full w-full object-cover object-top"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover object-center"
                         priority
                       />
                     </div>
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-black/0" />
                   </div>
                 </div>
               </div>
             </header>
 
             {/* CONTEÚDO (card premium) */}
-            <section className="mt-10 mx-auto w-full max-w-7xl px-4 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-sm md:p-10">
+            <section className="mx-auto mt-10 w-full max-w-3xl rounded-2xl bg-[#fbf8f3] px-5 py-8 text-[#142033] md:px-10 md:py-12">
               <article
                 className="
                   prose
-                  prose-invert
                   prose-base
                   md:prose-lg
                   max-w-none
-                  text-justify
-                  prose-headings:text-white
-                  prose-p:text-gray-200
-                  prose-li:text-gray-200
-                  prose-strong:text-white
-                  prose-a:text-[#fec655]
+                  prose-headings:font-serif
+                  prose-headings:text-[#142033]
+                  prose-p:text-[#3d4654]
+                  prose-li:text-[#3d4654]
+                  prose-strong:text-[#142033]
+                  prose-a:text-[#8a6a32]
                   prose-a:no-underline
-                  hover:prose-a:opacity-90
-                  prose-blockquote:border-l-[#fec655]
-                  prose-blockquote:text-gray-200
+                  prose-blockquote:border-l-[#c6a15b]
+                  prose-blockquote:text-[#3d4654]
                 "
               >
                 <div className="text-justify" dangerouslySetInnerHTML={{ __html: post.content }} />
@@ -430,8 +438,8 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
             <RelatedPosts posts={relatedPosts} />
 
             {/* CTA final discreto (combina com internas) */}
-            <section className="mt-10 mx-auto w-full max-w-7xl px-4 rounded-3xl border border-white/10 bg-gradient-to-b from-[#fec655]/10 to-white/5 p-6 shadow-2xl backdrop-blur-sm md:p-8">
-              <h2 className="text-xl font-extrabold text-white md:text-2xl">
+            <section className="mx-auto mt-10 w-full max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-8 md:px-8">
+              <h2 className="font-serif text-2xl font-semibold text-white">
                 Precisa de orientação no seu caso?
               </h2>
               <p className="mt-2 text-gray-200">
@@ -470,7 +478,6 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
         </div>
 
         <Footer menuData={menu} />
-        <WhatsAppButton />
       </div>
     </>
   );

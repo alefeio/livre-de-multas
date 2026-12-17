@@ -2,7 +2,6 @@
 import { PrismaClient } from '@prisma/client';
 import { GetServerSideProps } from 'next';
 import Head from 'next/head';
-import WhatsAppButton from '../components/WhatsAppButton';
 import { Menu as MenuComponent } from 'components/Menu';
 import { Analytics } from "@vercel/analytics/next";
 import {
@@ -181,8 +180,7 @@ export default function Atuacao({ menu }: HomePageProps) {
                     <Cases />
                     <Footer menuData={menu} />
                 </main>
-                <WhatsAppButton />
-            </div>
+</div>
 
             {/* Modal de Saída */}
             {showExitModal && (

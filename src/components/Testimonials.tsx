@@ -1,5 +1,6 @@
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import { MdOutlineArrowBackIos, MdOutlineArrowForwardIos } from "react-icons/md";
+import { publicProfessionalCopy } from "lib/professionalIdentity";
 
 interface Testimonial {
   id: string;
@@ -191,7 +192,9 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
     if (isDragging) endDrag();
   }, [isDragging, endDrag]);
 
-  if (!testimonials || testimonials.length === 0) return null;
+  if (!testimonials || testimonials.length === 0) {
+    return <span id="depoimentos" className="block scroll-mt-36" aria-hidden="true" />;
+  }
 
   const pageCount = getPageCount(itemsToShow);
 
@@ -219,35 +222,25 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
 
   return (
     <>
-      <span id="depoimentos" className="my-16"></span>
-
-      <section className="relative overflow-hidden px-6 py-16 md:px-10 md:py-24">
-        {/* IMAGEM DE FUNDO */}
+      <section id="depoimentos" className="relative scroll-mt-28 overflow-hidden bg-[#101826] px-4 pb-16 pt-24 md:px-10 md:pb-24 md:pt-28">
         <div className="absolute inset-0">
           <img
             src="/images/depoimentos.jpg"
             alt="Fundo seção de depoimentos"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-center opacity-25"
           />
-          {/* Overlay escuro + gradiente (mais premium) */}
-          <div className="absolute inset-0 bg-[#070a0f]/30" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/75 to-[#070a0f]/50" />
+          <div className="absolute inset-0 bg-[#101826]/80" />
         </div>
 
-        {/* CONTEÚDO */}
-        <div className="relative max-w-7xl mx-auto px-4 md:px-8">
-          <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl font-extrabold leading-tight text-white md:text-5xl">
-              <span className="text-[#fec655]">Depoimentos</span>
+        <div className="relative mx-auto max-w-7xl px-2 md:px-8">
+          <div className="mb-10 text-center md:mb-14">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#e4c98a]">Clientes</p>
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-white md:text-5xl">
+              Depoimentos
             </h2>
-
-            <div className="flex items-center justify-center mt-6">
-              <span className="h-0.5 w-10 md:w-12 bg-[#fec655] mr-4"></span>
-              <p className="text-white font-medium text-lg md:text-2xl tracking-wide">
-                O que nossos clientes dizem
-              </p>
-              <span className="h-0.5 w-10 md:w-12 bg-[#fec655] ml-4"></span>
-            </div>
+            <p className="mt-3 text-base text-white/70 md:text-lg">
+              O que nossos clientes dizem
+            </p>
           </div>
 
           {/* Viewport */}
@@ -273,7 +266,7 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
 
               <div
                 ref={carouselTrackRef}
-                className="flex gap-x-2 md:gap-x-6 w-full px-2 md:px-0 transition-transform duration-500 ease-in-out items-stretch"
+                className="flex w-full items-start gap-x-2 px-2 transition-transform duration-500 ease-in-out md:gap-x-6 md:px-0"
                 onTouchStart={handleTouchStart}
                 onTouchMove={handleTouchMove}
                 onTouchEnd={handleTouchEnd}
@@ -297,15 +290,15 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
                       className={`
                         flex-shrink-0 rounded-3xl relative flex flex-col items-center
                         transition-all duration-500 ease-in-out
-                        ${itemsToShow === 1 ? "w-full p-6" : "md:w-[calc((100%-2*1.5rem)/3)] p-8"}
-                        ${isCenter ? "md:scale-100 md:z-10" : "md:scale-95 md:opacity-90"}
-                        border border-white/10 bg-white/90 shadow-2xl
+                        ${itemsToShow === 1 ? "w-full p-5" : "md:w-[calc((100%-2*1.5rem)/3)] p-7"}
+                        ${isCenter ? "md:z-10" : "md:opacity-90"}
+                        border border-[#e4dccf] bg-[#fbf8f3] shadow-[0_16px_40px_rgba(0,0,0,0.18)]
                       `}
                     >
                       {/* AVATAR */}
                       {t.avatarUrl && (
                         <div
-                          className={`w-20 h-20 rounded-full overflow-hidden ring-2 ring-[#fec655]/40 mb-4 ${
+                          className={`mb-4 h-16 w-16 overflow-hidden rounded-full ring-1 ring-[#c6a15b]/50 md:h-20 md:w-20 ${
                             isCenter ? "md:w-24 md:h-24" : ""
                           }`}
                         >
@@ -317,17 +310,15 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
                         </div>
                       )}
 
-                      <div className="text-gray-800 text-5xl leading-none font-serif">“</div>
+                      <div className="font-serif text-4xl leading-none text-[#c6a15b]">“</div>
 
-                      <p className="text-gray-700 text-base italic leading-relaxed text-center mb-6 whitespace-pre-wrap">
-                        {t.content}
+                      <p className="mb-4 mt-2 text-center text-sm leading-7 text-[#3d4654] whitespace-pre-wrap md:text-base">
+                        {publicProfessionalCopy(t.content)}
                       </p>
 
-                      <div className="text-gray-800 text-5xl leading-none font-serif rotate-180">“</div>
-
-                      <div className="mt-2 text-center">
-                        <span className="block text-gray-900 text-lg font-bold">{t.name}</span>
-                        {t.type && <span className="block text-gray-500 text-sm">{t.type}</span>}
+                      <div className="text-center">
+                        <span className="block font-serif text-lg text-[#142033]">{t.name}</span>
+                        {t.type && <span className="mt-1 block text-xs uppercase tracking-[0.14em] text-[#8a6a32]">{t.type}</span>}
                       </div>
 
                       {/* glow suave no card central */}
@@ -369,7 +360,7 @@ export default function Testimonials({ testimonials }: TestimonialsPageProps) {
                   key={index}
                   onClick={() => setCurrentIndex(itemsToShow === 1 ? index : index * itemsToShow)}
                   className={`h-2.5 w-2.5 rounded-full transition-colors duration-300
-                    ${index === currentGroupIndex ? "bg-[#fec655]" : "bg-white/30 hover:bg-white/50"}
+                    ${index === currentGroupIndex ? "bg-[#c6a15b]" : "bg-white/30 hover:bg-white/50"}
                   `}
                   aria-label={`Ir para a página de depoimentos ${index + 1}`}
                 />

@@ -2,25 +2,8 @@ import { NextApiRequest, NextApiResponse } from 'next';
 import { getServerSession } from "next-auth";
 import { authOptions } from "../auth/[...nextauth]";
 import prisma from '../../../../lib/prisma'; // ATENÇÃO: Mantenha o caminho correto para o seu prisma.ts
-
-// --- 1. FUNÇÕES UTILITÁRIAS DE SLUG ---
-
-/**
- * Converte uma string em um slug amigável.
- * Ex: "O Título do Post é Ótimo!" -> "o-titulo-do-post-e-otimo"
- * @param text O texto a ser slugificado.
- */
-const slugify = (text: string): string => {
-    return text
-        .toString()
-        .toLowerCase()
-        .trim()
-        .replace(/\s+/g, '-')       // Substitui espaços por hífen
-        .replace(/[^\w\-]+/g, '')   // Remove caracteres não-palavra
-        .replace(/\-\-+/g, '-')     // Substitui múltiplos hífens por um único
-        .replace(/^-+/, '')         // Remove hífens do início
-        .replace(/-+$/, '');        // Remove hífens do fim
-};
+import { slugify } from '../../../lib/slug';
+import { syncBlogSlugs } from '../../../lib/blogSlugSync';
 
 /**
  * Gera um slug único verificando o banco de dados e adicionando um sufixo numérico se necessário.
@@ -28,7 +11,7 @@ const slugify = (text: string): string => {
  * @param currentId O ID do post atual (usado apenas no PUT para ignorar o próprio post).
  */
 const generateUniqueSlug = async (title: string, currentId?: string): Promise<string> => {
-    const baseSlug = slugify(title);
+    const baseSlug = slugify(title) || "artigo";
     let uniqueSlug = baseSlug;
     let counter = 1;
 
@@ -82,6 +65,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 // Admin: retorna todos os posts (públicos e rascunhos)
                 where = {};
             }
+
+            await syncBlogSlugs(prisma);
 
             const posts = await prisma.blog.findMany({
                 where,

@@ -2,18 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* =========================
-   TOKENS / PADRÃO DO SITE
-   (tema escuro + dourado)
-========================= */
-
 :root {
-  --brand: #fec655;
+  --brand: #c6a15b;
+  --ink: #142033;
+  --paper: #f7f4ee;
+  --navy: #101826;
 }
-
-/* =========================
-   ESTILOS GLOBAIS
-========================= */
 
 html {
   scroll-behavior: smooth;
@@ -21,126 +15,94 @@ html {
 }
 
 body {
-  @apply font-sans bg-blue-950 text-white;
+  @apply bg-[#101826] font-sans text-white;
 }
 
-/* Títulos: branco por padrão.
-   (Use spans text-[#fec655] quando quiser destaque) */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  @apply font-extrabold text-white leading-snug;
+  @apply font-serif font-semibold leading-tight text-white;
 }
 
-/* Evita “pular” muito com margins no fluxo;
-   deixe o espaçamento por componente/section */
-h1 { @apply text-3xl md:text-5xl; line-height: 3.2rem; }
-h2 { @apply text-2xl md:text-3xl; line-height: 2.8rem; }
-h3 { @apply text-xl md:text-2xl; line-height: 2.4rem; }
-h4 { @apply text-lg md:text-xl; line-height: 2rem; }
-
-/* Links */
 a {
-  @apply text-[#fec655] no-underline transition-opacity duration-200;
+  @apply no-underline transition-colors duration-200;
 }
 
-a:hover {
-  @apply opacity-90;
-}
-
-/* Container */
 .container {
-  @apply max-w-7xl mx-auto px-4 md:px-8;
+  @apply mx-auto max-w-7xl px-4 md:px-8;
 }
-
-/* =========================
-   COMPONENTS (CLASSES REUTILIZÁVEIS)
-========================= */
 
 @layer components {
-  /* Botão primário (verde WhatsApp) */
   .btn {
-    @apply inline-flex items-center justify-center gap-2
-      rounded-full px-6 py-3 font-bold
-      bg-[#25D366] text-white
-      shadow-lg transition hover:brightness-110;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-[#187a42];
   }
 
-  /* Botão secundário (outline/translúcido) */
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2
-      rounded-full px-6 py-3 font-semibold
-      border border-white/15 bg-white/5 text-white
-      transition hover:bg-white/10;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-transparent px-6 py-3 font-semibold text-white transition hover:bg-white/10;
   }
 
   .btn-disabled {
-    @apply opacity-50 cursor-not-allowed;
+    @apply cursor-not-allowed opacity-50;
   }
 
-  /* Inputs padrão (tema escuro premium) */
   .input-base {
-    @apply w-full rounded-xl px-4 py-3
-      bg-white/5 text-black placeholder:text-black/50
-      border border-black/70
-      outline-none transition
-      focus:ring-2 focus:ring-[#fec655]/50 focus:border-[#fec655]/40;
+    @apply w-full rounded-xl border border-[#d9d1c3] bg-white px-4 py-3 text-[#142033] outline-none transition placeholder:text-[#8a8175] focus:border-[#c6a15b] focus:ring-2 focus:ring-[#c6a15b]/30;
   }
 
-  /* Card padrão */
   .card {
-    @apply rounded-3xl border border-white/10
-      bg-white/5 p-6 shadow-2xl backdrop-blur-sm;
+    @apply rounded-2xl border border-white/10 bg-white/5 p-6;
   }
 
-  /* Título de seção */
   .section-title {
-    @apply text-2xl md:text-3xl font-extrabold text-white;
+    @apply font-serif text-3xl font-semibold text-white md:text-4xl;
   }
 
-  /* Subtítulo de seção */
   .section-subtitle {
-    @apply mt-2 text-base md:text-lg text-gray-200 leading-relaxed;
+    @apply mt-3 text-base leading-relaxed text-white/75 md:text-lg;
   }
 }
-
-/* =========================
-   FORM ELEMENTS (fallback)
-   (se algum lugar não usar .input-base)
-========================= */
 
 input[type="text"],
 input[type="email"],
 input[type="password"],
 textarea,
 select {
-  @apply w-full rounded-xl px-4 py-3
-    bg-white/5 text-black placeholder:text-black/50
-    border border-black/70
-    outline-none transition
-    focus:ring-2 focus:ring-[#fec655]/50 focus:border-[#fec655]/40;
+  @apply w-full rounded-xl border border-[#d9d1c3] bg-white px-3 py-3 text-sm text-[#142033] outline-none transition focus:border-[#c6a15b] focus:ring-2 focus:ring-[#c6a15b]/30 sm:px-4 sm:text-base;
 }
 
 label {
-  @apply block mb-1 text-sm font-medium text-gray-200;
+  @apply mb-1 block text-sm font-medium text-[#142033];
 }
 
-/* Listas: não forçamos cor/estilo global para não quebrar o layout.
-   Quando quiser lista com bullets, use classes no componente. */
 ul,
 ol {
   @apply m-0 p-0;
 }
 
-/* Imagens responsivas */
 img {
-  @apply max-w-full h-auto;
+  max-width: 100%;
 }
 
-/* SVG herda cor do texto */
+img:not([data-nimg]) {
+  height: auto;
+}
+
 svg {
   @apply text-current;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  color: #142033;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.35rem;
+  line-height: 1.3;
 }
