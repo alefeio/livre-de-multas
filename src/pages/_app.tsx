@@ -3,7 +3,8 @@ import { SessionProvider } from "next-auth/react";
 import type { AppProps } from "next/app";
 import Script from "next/script";
 import { useRouter } from "next/router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { normalizePublicPagePath } from "../lib/pageView";
 import "../styles/globals.css";
 import CookieBanner from "components/CookieBanner";
 import WhatsAppButton from "components/WhatsAppButton";
@@ -11,6 +12,8 @@ import WhatsAppButton from "components/WhatsAppButton";
 function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
+  const lastTrackedPath = useRef<string | null>(null);
+  const path = normalizePublicPagePath(router.asPath);
 
   useEffect(() => {
     setMounted(true);
@@ -18,15 +21,16 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
 
   // Registra page view para contador de acessos no dashboard (apenas páginas públicas)
   useEffect(() => {
-    if (!mounted || typeof window === "undefined") return;
-    const path = router.asPath?.split("?")[0] || "/";
-    if (path.startsWith("/admin")) return;
+    if (!mounted || !router.isReady || typeof window === "undefined") return;
+    if (!path) { lastTrackedPath.current = null; return; }
+    if (lastTrackedPath.current === path) return;
+    lastTrackedPath.current = path;
     fetch("/api/pageview", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ path }),
     }).catch(() => {});
-  }, [mounted, router.asPath]);
+  }, [mounted, router.isReady, path]);
 
   return (
     <SessionProvider session={session}>
