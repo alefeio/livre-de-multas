@@ -15,6 +15,7 @@ import Contato from "components/Contato";
 import Footer from "components/Footer";
 import prisma from "../../lib/prisma";
 import { publicProfessionalCopy } from "lib/professionalIdentity";
+import { setPrivateNoStore, setPublicContentCache } from "../lib/publicCache";
 
 interface HomeTestimonial {
   id: string;
@@ -68,7 +69,8 @@ const HOME_FAQS = [
   },
 ];
 
-export const getServerSideProps: GetServerSideProps<HomeProps> = async () => {
+export const getServerSideProps: GetServerSideProps<HomeProps> = async ({ res }) => {
+  setPrivateNoStore(res);
   try {
     const [menus, testimonials] = await Promise.all([
       prisma.menu.findMany(),
@@ -90,6 +92,7 @@ export const getServerSideProps: GetServerSideProps<HomeProps> = async () => {
       };
     }
 
+    setPublicContentCache(res);
     return {
       props: {
         menu: JSON.parse(JSON.stringify(formattedMenu)),

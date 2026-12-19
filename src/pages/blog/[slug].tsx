@@ -1,5 +1,5 @@
 // pages/blog/[slug].tsx
-import { PrismaClient } from "@prisma/client";
+import prisma from "../../../lib/prisma";
 import { GetServerSideProps } from "next";
 import Head from "next/head";
 import Image from "next/image";
@@ -11,12 +11,11 @@ import Footer from "components/Footer";
 import { MenuData, LinkItem } from "../../types/index";
 import Blog from "components/Blog";
 import RelatedPosts, { RelatedPostItem } from "components/RelatedPosts";
-import { canonicalBlogSlug, syncBlogSlugs } from "../../lib/blogSlugSync";
+import { resolvePublicBlogAlias } from "../../lib/blogSlugSync";
+import { setPrivateNoStore, setPublicContentCache } from "../../lib/publicCache";
 import { WHATSAPP_GTM_ATTR } from "../../lib/whatsapp";
 
 const ARTICLE_WHATSAPP_HREF = "https://wa.me/5591981006131";
-
-const prisma = new PrismaClient();
 
 const RELATED_LIMIT = 6;
 
@@ -77,32 +76,50 @@ const formatDate = (dateString: string) => {
 export const getServerSideProps: GetServerSideProps<BlogPageProps> = async (
   context
 ) => {
+  setPrivateNoStore(context.res);
   const { slug } = context.query;
   const postSlug = Array.isArray(slug) ? slug[0] : slug;
 
-  if (!postSlug || typeof postSlug !== "string") {
+  if (!postSlug || typeof postSlug !== "string" || postSlug.length > 512) {
     return { notFound: true };
   }
 
   try {
-    const slugMaps = await syncBlogSlugs(prisma);
-    const canonicalSlug = canonicalBlogSlug(postSlug, slugMaps);
-    if (canonicalSlug && canonicalSlug !== postSlug) {
-      return {
-        redirect: {
-          destination: `/blog/${canonicalSlug}`,
-          statusCode: 301,
-        },
-      };
-    }
-
-    const post = await prisma.blog.findUnique({
-      where: { slug: canonicalSlug || postSlug },
+    // The stored unique slug is authoritative. Never scan or write the blog
+    // table for a canonical article request.
+    let post = await prisma.blog.findUnique({
+      where: { slug: postSlug },
       include: { items: true },
     });
 
-    if (!post || !post.publico) {
+    // Old records without a stored slug are still reachable by their ID.
+    if (!post && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(postSlug)) {
+      post = await prisma.blog.findUnique({ where: { id: postSlug }, include: { items: true } });
+    }
+
+    if (!post) {
+      const target = await resolvePublicBlogAlias(postSlug);
+      if (target && target !== postSlug) {
+        // Do not redirect using stale alias data if an article was unpublished
+        // or its slug changed. Verify a current public target.
+        const destination = await prisma.blog.findFirst({
+          where: { publico: true, OR: [{ slug: target }, { id: target, slug: null }] },
+          select: { id: true, slug: true },
+        });
+        if (destination) {
+          return {
+            redirect: {
+              destination: `/blog/${encodeURIComponent(destination.slug || destination.id)}`,
+              statusCode: 301,
+            },
+          };
+        }
+      }
       return { notFound: true };
+    }
+    if (!post.publico) return { notFound: true };
+    if (post.slug && post.slug !== postSlug) {
+      return { redirect: { destination: `/blog/${encodeURIComponent(post.slug)}`, statusCode: 301 } };
     }
 
     const menus = await prisma.menu.findMany();
@@ -209,6 +226,7 @@ export const getServerSideProps: GetServerSideProps<BlogPageProps> = async (
       ];
     }
 
+    setPublicContentCache(context.res);
     return {
       props: {
         post: formattedPost,
@@ -218,9 +236,8 @@ export const getServerSideProps: GetServerSideProps<BlogPageProps> = async (
     };
   } catch (error) {
     console.error("[BLOG SLUG ERROR]", error);
-    return { notFound: true };
-  } finally {
-    await prisma.$disconnect();
+    // A database outage is not a missing article; keep it out of the 404/SEO path.
+    throw error;
   }
 };
 

@@ -3,7 +3,8 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "../auth/[...nextauth]";
 import prisma from '../../../../lib/prisma'; // ATENÇÃO: Mantenha o caminho correto para o seu prisma.ts
 import { slugify } from '../../../lib/slug';
-import { syncBlogSlugs } from '../../../lib/blogSlugSync';
+import { invalidatePublicBlogAliases } from '../../../lib/blogSlugSync';
+import { setPrivateNoStore, setPublicContentCache } from '../../../lib/publicCache';
 
 /**
  * Gera um slug único verificando o banco de dados e adicionando um sufixo numérico se necessário.
@@ -40,6 +41,7 @@ const generateUniqueSlug = async (title: string, currentId?: string): Promise<st
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
     const { method } = req;
+    setPrivateNoStore(res);
     
     // ... LOGS DE DEPURACAO GERAIS ...
     console.log(`\n--- [API /api/crud/blog] INICIO DA REQUISICAO ---`);
@@ -66,8 +68,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 where = {};
             }
 
-            await syncBlogSlugs(prisma);
-
             const posts = await prisma.blog.findMany({
                 where,
                 include: {
@@ -78,7 +78,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 },
             });
             console.log(`[API /api/crud/blog] GET executado (admin=${isAdminRequest}). ${posts.length} posts encontrados.`);
-            return res.status(200).json({ success: true, posts });
+            if (isAdminRequest) return res.status(200).json({ success: true, posts });
+            // Public reads never normalize or update stored slugs. Null slugs retain an ID route.
+            setPublicContentCache(res);
+            return res.status(200).json({ success: true, posts: posts.map(post => ({ ...post, slug: post.slug || post.id })) });
         } catch (e: any) {
             console.error("[API /api/crud/blog] Erro ao buscar posts:", e);
             return res.status(500).json({ success: false, message: e.message });
@@ -154,6 +157,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                 });
 
                 console.log(`[API /api/crud/blog] POST executado. Novo post ${novoPost.id} criado com order 0. ${existingPosts.length} posts reordenados.`);
+                invalidatePublicBlogAliases();
                 res.status(201).json({ success: true, post: novoPost });
             } catch (e: any) {
                 console.error("[API /api/crud/blog] Erro ao criar post:", e);
@@ -212,6 +216,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                     },
                 });
                 console.log(`[API /api/crud/blog] PUT executado. Post ${id} atualizado.`);
+                invalidatePublicBlogAliases();
                 res.status(200).json({ success: true, post: postAtualizado });
             } catch (e: any) {
                 console.error("[API /api/crud/blog] Erro ao atualizar post:", e);
@@ -231,6 +236,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                     await prisma.blogFoto.deleteMany({ where: { blogId: id } }); 
                     await prisma.blog.delete({ where: { id } });
                     console.log(`[API /api/crud/blog] DELETE executado. Post ${id} excluído.`);
+                    invalidatePublicBlogAliases();
                     res.status(200).json({ success: true, message: "Post do Blog excluído com sucesso." });
                 }
             } catch (e: any) {

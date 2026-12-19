@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import prisma from "../../../lib/prisma";
 import { GetServerSideProps } from "next";
 import Link from "next/link";
 import AdminLayout from "../../components/admin/AdminLayout";
@@ -15,18 +15,14 @@ interface PageViewsPageProps {
   totalViews: number;
 }
 
-const prisma = new PrismaClient();
-
 export const getServerSideProps: GetServerSideProps<PageViewsPageProps> = async () => {
   try {
-    const [grouped, total] = await Promise.all([
-      prisma.pageView.groupBy({
-        by: ["path"],
-        _count: { path: true },
-        orderBy: { _count: { path: "desc" } },
-      }),
-      prisma.pageView.count(),
-    ]);
+    const grouped = await prisma.pageView.groupBy({
+      by: ["path"],
+      _count: { path: true },
+      orderBy: { _count: { path: "desc" } },
+    });
+    const total = grouped.reduce((sum, row) => sum + row._count.path, 0);
 
     const viewsByPath: PageViewRow[] = grouped.map((g) => ({
       path: g.path,
@@ -47,8 +43,6 @@ export const getServerSideProps: GetServerSideProps<PageViewsPageProps> = async 
         totalViews: 0,
       },
     };
-  } finally {
-    await prisma.$disconnect();
   }
 };
 

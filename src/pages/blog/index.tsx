@@ -1,122 +1,44 @@
-// pages/index.tsx
-import { PrismaClient } from '@prisma/client';
 import { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import { Menu as MenuComponent } from 'components/Menu';
 import { Analytics } from "@vercel/analytics/next";
-import {
-    HomePageProps,
-    ColecaoProps,
-    MenuData,
-    // Importa apenas LinkItem, não o tipo MenuProps da página
-    LinkItem
-} from '../../types/index';
+import { HomePageProps, MenuData, LinkItem } from '../../types/index';
 import { useState } from 'react';
 import { AiOutlineClose } from 'react-icons/ai';
 import Footer from 'components/Footer';
-import Cases from 'components/Cases';
-import HeroSliderAreas from 'components/HeroSliderAreas';
 import Blog from 'components/Blog';
+import prisma from '../../../lib/prisma';
+import { setPrivateNoStore, setPublicContentCache } from '../../lib/publicCache';
 
-// FUNÇÃO SLUGIFY
-function slugify(text: string): string {
-    return text.toString().toLowerCase()
-        .trim()
-        .replace(/\s+/g, '-')
-        .replace(/[^\w-]+/g, '')
-        .replace(/--+/g, '-')
-        .replace(/^-+/, '')
-        .replace(/-+$/, '');
-}
+type BlogIndexProps = Pick<HomePageProps, "menu">;
 
-const prisma = new PrismaClient();
-
-export const getServerSideProps: GetServerSideProps<HomePageProps> = async () => {
+export const getServerSideProps: GetServerSideProps<BlogIndexProps> = async ({ res }) => {
+    setPrivateNoStore(res);
     try {
-        const [banners, menus, testimonials, faqs, colecoes] = await Promise.all([
-            prisma.banner.findMany(),
-            prisma.menu.findMany(),
-            prisma.testimonial.findMany({ orderBy: { createdAt: 'desc' } }),
-            prisma.fAQ.findMany({ orderBy: { pergunta: 'asc' } }),
-            prisma.colecao.findMany({
-                orderBy: {
-                    order: 'asc',
-                },
-                include: {
-                    items: {
-                        orderBy: [
-                            { view: 'desc' },
-                            { like: 'desc' },
-                        ],
-                    },
-                },
-            }),
-        ]);
-
-        // 1. Mapeamento para remover 'null' e usar 'undefined'
-        const mappedTestimonials = testimonials.map((t: any) => ({
-            ...t,
-            // Se t.avatarUrl for null, usamos undefined. Se for string, usamos a string.
-            avatarUrl: t.avatarUrl ?? undefined, 
-        }));
-        
-        const colecoesComSlugs: ColecaoProps[] = colecoes.map((colecao: any) => ({
-            ...colecao,
-            slug: slugify(colecao.title),
-            items: colecao.items.map((item: any) => ({
-                ...item,
-                slug: slugify(`${item.productMark}-${item.productModel}-${item.cor}`),
-            }))
-        }));
-
-        const rawMenu: any | null = menus.length > 0 ? menus[0] : null;
-
-        // O tipo do formattedMenu agora corresponde à estrutura esperada
+        // The page renders only its menu. Banners, testimonials, FAQs and
+        // collections were never used here and must not hit the database.
+        const rawMenu = await prisma.menu.findFirst({ orderBy: { id: "asc" } });
         let formattedMenu: MenuData | null = null;
-        if (rawMenu && rawMenu.links && Array.isArray(rawMenu.links)) {
-            const links: LinkItem[] = rawMenu.links.map((link: any) => ({
+        if (rawMenu && Array.isArray(rawMenu.links)) {
+            const links: LinkItem[] = (rawMenu.links as unknown as LinkItem[]).map(link => ({
                 id: link.id,
                 text: link.text,
                 url: link.url,
             }));
-
-            formattedMenu = {
-                logoUrl: rawMenu.logoUrl || '/images/logo.png',
-                links: links,
-            };
+            formattedMenu = { logoUrl: rawMenu.logoUrl || '/images/logo.png', links };
         }
-
-        return {
-            props: {
-                banners: JSON.parse(JSON.stringify(banners)),
-                // Passa o objeto formatado diretamente para a prop 'menu'
-                menu: JSON.parse(JSON.stringify(formattedMenu)),
-                // 2. Passa os testimonials mapeados e serializados
-                testimonials: JSON.parse(JSON.stringify(mappedTestimonials)),
-                faqs: JSON.parse(JSON.stringify(faqs)),
-                colecoes: JSON.parse(JSON.stringify(colecoesComSlugs)),
-            },
-        };
+        setPublicContentCache(res);
+        return { props: { menu: JSON.parse(JSON.stringify(formattedMenu)) } };
     } catch (error) {
-        console.error("Erro ao buscar dados do banco de dados:", error);
-        return {
-            props: {
-                banners: [],
-                menu: null,
-                testimonials: [],
-                faqs: [],
-                colecoes: [],
-            },
-        };
-    } finally {
-        await prisma.$disconnect();
+        console.error("Erro ao buscar menu do blog:", error);
+        return { props: { menu: null } };
     }
 };
 
 const BLOG_BASE = "https://www.livredemultasoficial.com.br/blog";
 const SHARE_IMAGE = "https://www.livredemultasoficial.com.br/images/banner03.png";
 
-export default function PageBlog({ menu }: HomePageProps) {
+export default function PageBlog({ menu }: BlogIndexProps) {
     const title = "Artigos sobre Multas e Direito de Trânsito | Blog Livre de Multas";
     const description = "Leia artigos sobre defesa de multas, CNH provisória, recurso de multa, bafômetro, suspensão da CNH e direito de trânsito. Orientações em linguagem clara pela Livre de Multas Belém.";
     const keywords = "blog direito de trânsito, artigos multa trânsito, cnh provisória, recurso de multa, defesa multa belém, livré de multas blog";
