@@ -23,6 +23,18 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+/** Historical URLs that no longer match the current title after editorial changes. */
+export const LEGACY_BLOG_SLUG_REDIRECTS: Record<string, string> = {
+  "multa-na-cnh-provisria-quando-voc-pode-perder-a-habilitacao":
+    "multa-na-cnh-provisoria-quando-voce-pode-perder-a-habilitacao",
+};
+
+export function resolveLegacyBlogSlugRedirect(requested: string): string | null {
+  if (!requested) return null;
+  const target = LEGACY_BLOG_SLUG_REDIRECTS[requested];
+  return target && target !== requested ? target : null;
+}
+
 /** Published post metadata only. Use the stored slug (or its ID if missing). */
 export type PublicBlogSlugRow = { id: string; title: string; slug: string | null };
 

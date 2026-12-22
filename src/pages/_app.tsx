@@ -8,10 +8,16 @@ import { normalizePublicPagePath } from "../lib/pageView";
 import "../styles/globals.css";
 import CookieBanner from "components/CookieBanner";
 import WhatsAppButton from "components/WhatsAppButton";
+import { articleWhatsappHref } from "../lib/whatsapp";
 
 function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
+  const articlePost = pageProps?.post as { title?: string; content?: string } | undefined;
+  const floatingWhatsappHref =
+    router.pathname === "/blog/[slug]" && articlePost?.title
+      ? articleWhatsappHref(articlePost.title, articlePost.content)
+      : "https://wa.me/5591981006131";
   const lastTrackedPath = useRef<string | null>(null);
   const path = normalizePublicPagePath(router.asPath);
 
@@ -54,7 +60,7 @@ function MyApp({ Component, pageProps: { session, ...pageProps } }: AppProps) {
       {mounted && <CookieBanner />}
       {!router.pathname.startsWith("/admin") &&
         !router.pathname.startsWith("/auth") && (
-          <WhatsAppButton href="https://wa.me/5591981006131" />
+          <WhatsAppButton href={floatingWhatsappHref} />
         )}
 
       {/* ✅ Pixel noscript (global) */}

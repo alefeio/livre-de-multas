@@ -32,6 +32,16 @@ const nextConfig = {
         destination: 'https://www.livredemultasoficial.com.br/:path*',
         statusCode: 301,
       },
+      {
+        source: '/blog/multa-na-cnh-provisria-quando-voc-pode-perder-a-habilitacao',
+        destination: '/blog/multa-na-cnh-provisoria-quando-voce-pode-perder-a-habilitacao',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/multa-na-cnh-provisria-quando-voc-pode-perder-a-habilitacao/',
+        destination: '/blog/multa-na-cnh-provisoria-quando-voce-pode-perder-a-habilitacao',
+        statusCode: 301,
+      },
     ];
   },
 

@@ -9,9 +9,13 @@ interface MenuProps {
     logoUrl: string;
     links: LinkItem[];
   } | null;
+  whatsappHref?: string;
 }
 
-export function Menu({ menuData }: MenuProps) {
+const DEFAULT_WHATSAPP_HREF = "https://wa.me/5591981006131";
+
+export function Menu({ menuData, whatsappHref }: MenuProps) {
+  const openWhatsAppUrl = whatsappHref || DEFAULT_WHATSAPP_HREF;
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -95,7 +99,7 @@ export function Menu({ menuData }: MenuProps) {
           ))}
           {authButton}
           <a
-            href="https://wa.me/5591981006131"
+            href={openWhatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-10 items-center rounded-full bg-[#1f8f4e] px-4 text-sm font-semibold text-white transition hover:bg-[#187a42]"
@@ -148,7 +152,7 @@ export function Menu({ menuData }: MenuProps) {
           )}
           <li className="pt-6">
             <a
-              href="https://wa.me/5591981006131"
+              href={openWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#1f8f4e] font-semibold text-white"

@@ -298,6 +298,7 @@ model Blog {
   slug            String?     @unique
   subtitle        String?
   description     String?
+  seoTitle        String?     // Título SEO (tag title); o título visível continua em title
   metaDescription String?     // Meta description (SEO)
   keywords        String?     // Meta keywords (SEO)
   relatedSlugs    String[]    @default([]) // Slugs de posts relacionados ("Leia também")
