@@ -12,3 +12,28 @@ export const HOME_WHATSAPP_HREF = whatsappLink(HOME_WHATSAPP_MESSAGE);
 
 /** Atributo complementar — não substitui href, classes nem texto do clique. */
 export const WHATSAPP_GTM_ATTR = "whatsapp-cta" as const;
+
+/** Mensagem padrão quando o artigo não traz um link de WhatsApp no texto. */
+export function articleWhatsappMessage(articleTitle: string): string {
+  const title = articleTitle.trim() || "um artigo do blog";
+  return `Olá! Vim do blog da Livre de Multas pelo artigo "${title}" e gostaria de orientação sobre meu caso.`;
+}
+
+/** Usa a mesma mensagem dos links de WhatsApp já presentes no texto do artigo. */
+export function extractArticleWhatsappMessage(html: string | null | undefined): string | null {
+  if (!html) return null;
+  const match = html.match(
+    /https?:\/\/wa\.me\/5591981006131\?[^"'<\s]*text=([^"'<\s]+)/i
+  );
+  if (!match?.[1]) return null;
+  try {
+    const decoded = decodeURIComponent(match[1].replace(/\+/g, " ")).trim();
+    return decoded || null;
+  } catch {
+    return null;
+  }
+}
+
+export function articleWhatsappHref(articleTitle: string, html?: string | null): string {
+  return whatsappLink(extractArticleWhatsappMessage(html) || articleWhatsappMessage(articleTitle));
+}

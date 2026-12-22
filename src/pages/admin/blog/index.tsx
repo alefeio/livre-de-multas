@@ -29,6 +29,7 @@ interface BlogItem {
     title: string;
     subtitle: string | null;
     description: string | null;
+    seoTitle: string | null;
     metaDescription: string | null;
     keywords: string | null;
     relatedSlugs: string[];
@@ -43,6 +44,7 @@ interface FormState {
     title: string;
     subtitle: string;
     description: string;
+    seoTitle: string;
     metaDescription: string;
     keywords: string;
     relatedSlugs: string[];
@@ -62,6 +64,7 @@ export default function AdminBlog() {
         title: "",
         subtitle: "",
         description: "",
+        seoTitle: "",
         metaDescription: "",
         keywords: "",
         relatedSlugs: [],
@@ -111,6 +114,7 @@ export default function AdminBlog() {
             title: "",
             subtitle: "",
             description: "",
+            seoTitle: "",
             metaDescription: "",
             keywords: "",
             relatedSlugs: [],
@@ -172,6 +176,7 @@ export default function AdminBlog() {
             title: post.title,
             subtitle: post.subtitle || "",
             description: post.description || "",
+            seoTitle: post.seoTitle || "",
             metaDescription: post.metaDescription || "",
             keywords: post.keywords || "",
             relatedSlugs: post.relatedSlugs || [],
@@ -309,9 +314,34 @@ export default function AdminBlog() {
                         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                             <input type="text" name="title" value={form.title} onChange={handleFormChange} placeholder="Título Principal do Post" required className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition duration-200 text-gray-900" />
                             <input type="text" name="subtitle" value={form.subtitle} onChange={handleFormChange} placeholder="Subtítulo/Resumo Curto" className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition duration-200 text-gray-900" />
+                            {form.id ? (
+                                <div className="flex flex-col gap-1">
+                                    <label htmlFor="slug" className="text-sm font-semibold text-gray-700">Endereço (slug) — travado na edição</label>
+                                    <input
+                                        id="slug"
+                                        type="text"
+                                        name="slug"
+                                        value={form.slug || ""}
+                                        readOnly
+                                        className="p-3 border border-gray-300 rounded-lg bg-gray-100 text-gray-700 cursor-not-allowed"
+                                    />
+                                    <p className="text-xs text-gray-500">Mudar o título não altera este endereço. O slug só é gerado na criação do artigo.</p>
+                                </div>
+                            ) : (
+                                <p className="text-xs text-gray-500">O endereço do artigo será gerado a partir do título no momento da criação.</p>
+                            )}
 
                             <div className="border border-orange-200 bg-orange-50/50 rounded-lg p-4 flex flex-col gap-3">
                                 <p className="text-sm font-semibold text-gray-700">SEO / Meta tags (Google)</p>
+                                <input
+                                    type="text"
+                                    name="seoTitle"
+                                    value={form.seoTitle}
+                                    onChange={handleFormChange}
+                                    placeholder="Título SEO — aparece na aba do navegador e nos resultados do Google"
+                                    className="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition duration-200 text-gray-900"
+                                />
+                                <p className="text-xs text-gray-500 -mt-2">Se ficar vazio, o site usa o título principal com o nome Livre de Multas.</p>
                                 <textarea
                                     name="metaDescription"
                                     value={form.metaDescription}

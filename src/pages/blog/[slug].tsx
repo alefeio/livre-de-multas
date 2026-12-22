@@ -12,10 +12,9 @@ import { MenuData, LinkItem } from "../../types/index";
 import Blog from "components/Blog";
 import RelatedPosts, { RelatedPostItem } from "components/RelatedPosts";
 import { resolvePublicBlogAlias } from "../../lib/blogSlugSync";
+import { resolveLegacyBlogSlugRedirect } from "../../lib/slug";
 import { setPrivateNoStore, setPublicContentCache } from "../../lib/publicCache";
-import { WHATSAPP_GTM_ATTR } from "../../lib/whatsapp";
-
-const ARTICLE_WHATSAPP_HREF = "https://wa.me/5591981006131";
+import { WHATSAPP_GTM_ATTR, articleWhatsappHref } from "../../lib/whatsapp";
 
 const RELATED_LIMIT = 6;
 
@@ -42,6 +41,7 @@ interface BlogPostProps {
   publico: boolean;
   subtitle: string | null;
   description: string | null;
+  seoTitle: string | null;
   metaDescription: string | null;
   keywords: string | null;
   updatedAt: string;
@@ -98,7 +98,8 @@ export const getServerSideProps: GetServerSideProps<BlogPageProps> = async (
     }
 
     if (!post) {
-      const target = await resolvePublicBlogAlias(postSlug);
+      const legacyTarget = resolveLegacyBlogSlugRedirect(postSlug);
+      const target = legacyTarget || (await resolvePublicBlogAlias(postSlug));
       if (target && target !== postSlug) {
         // Do not redirect using stale alias data if an article was unpublished
         // or its slug changed. Verify a current public target.
@@ -151,6 +152,7 @@ export const getServerSideProps: GetServerSideProps<BlogPageProps> = async (
       publico: post.publico,
       subtitle: post.subtitle,
       description: post.description,
+      seoTitle: (post as any).seoTitle ?? null,
       metaDescription: (post as any).metaDescription ?? null,
       keywords: (post as any).keywords ?? null,
       createdAt: post.createdAt.toISOString(),
@@ -274,7 +276,10 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
       stripHtml(post.description || "") ||
       post.title
   );
-  const titleTag = `${post.title} | Livre de Multas - Direito de Trânsito`;
+  const titleTag =
+    post.seoTitle?.trim() || `${post.title} | Livre de Multas - Direito de Trânsito`;
+  const socialTitle = post.seoTitle?.trim() || post.title;
+  const articleWhatsappUrl = articleWhatsappHref(post.title, post.content);
   const keywords =
     post.keywords?.trim() ||
     `multa trânsito, cnh provisória, direito de trânsito, ${post.title}`;
@@ -321,7 +326,7 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
         <meta property="og:locale" content="pt_BR" />
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="Livre de Multas Oficial" />
-        <meta property="og:title" content={post.title} />
+        <meta property="og:title" content={socialTitle} />
         <meta property="og:description" content={metaDescription} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:image" content={ogImage} />
@@ -335,7 +340,7 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
         <meta property="article:section" content="Direito de Trânsito" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={post.title} />
+        <meta name="twitter:title" content={socialTitle} />
         <meta name="twitter:description" content={metaDescription} />
         <meta name="twitter:image" content={ogImage} />
         <meta name="twitter:image:alt" content={post.title} />
@@ -353,7 +358,7 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
 
       <div className="min-h-screen bg-blue-950 text-white overflow-x-hidden">
         <Analytics />
-        <MenuComponent menuData={menu} />
+        <MenuComponent menuData={menu} whatsappHref={articleWhatsappUrl} />
 
         {/* ✅ Resolve a sobreposição do título pelo header fixo */}
         <div className="relative pt-28 md:pt-32">
@@ -462,7 +467,7 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
                   Atendimento especializado em Direito de Trânsito. Envie sua mensagem pelo WhatsApp.
                 </p>
                 <a
-                  href={ARTICLE_WHATSAPP_HREF}
+                  href={articleWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-gtm={WHATSAPP_GTM_ATTR}
@@ -493,7 +498,7 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
 
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="https://wa.me/5591981006131?text=Ol%C3%A1%21%20Li%20um%20artigo%20no%20blog%20e%20gostaria%20de%20orienta%C3%A7%C3%A3o%20sobre%20meu%20caso."
+                  href={articleWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-7 py-3 font-bold text-white shadow-lg transition hover:brightness-110"
@@ -519,7 +524,7 @@ export default function BlogPage({ post, menu, relatedPosts }: BlogPageProps) {
           </main>
         </div>
 
-        <Footer menuData={menu} />
+        <Footer menuData={menu} whatsappHref={articleWhatsappUrl} />
       </div>
     </>
   );

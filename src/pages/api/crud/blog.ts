@@ -100,7 +100,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     switch (method) {
         case 'POST':
             try {
-                const { title, subtitle, description, metaDescription, keywords, relatedSlugs, publico, items } = req.body;
+                const { title, subtitle, description, seoTitle, metaDescription, keywords, relatedSlugs, publico, items } = req.body;
                 
                 if (!title) {
                     return res.status(400).json({ success: false, message: 'O campo "title" é obrigatório.' });
@@ -139,6 +139,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                             slug,
                             subtitle,
                             description,
+                            seoTitle: typeof seoTitle === "string" && seoTitle.trim() ? seoTitle.trim() : null,
                             metaDescription: metaDescription || null,
                             keywords: keywords || null,
                             relatedSlugs: slugsRelacionados,
@@ -167,7 +168,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
         case 'PUT':
             try {
-                const { id, title, subtitle, description, metaDescription, keywords, relatedSlugs, order, publico, items } = req.body;
+                const { id, title, subtitle, description, seoTitle, metaDescription, keywords, relatedSlugs, order, publico, items } = req.body;
                 
                 if (!id) {
                     return res.status(400).json({ success: false, message: 'O ID do post é obrigatório para atualização.' });
@@ -181,11 +182,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                     ? relatedSlugs.filter((s: unknown) => typeof s === 'string' && s.trim()).slice(0, 8)
                     : [];
                 
-                // 🌟 NOVO: Gera e verifica a unicidade do slug (usando o ID para ignorar o próprio post)
-                let newSlug: string | undefined = undefined;
-                if (title) { // Só recalcula o slug se o título foi enviado na requisição
-                    newSlug = await generateUniqueSlug(title, id);
-                    console.log(`[API /api/crud/blog] Novo Slug gerado para PUT: ${newSlug}`);
+                const existingPost = await prisma.blog.findUnique({
+                    where: { id },
+                    select: { id: true, slug: true, title: true },
+                });
+                if (!existingPost) {
+                    return res.status(404).json({ success: false, message: 'Post não encontrado.' });
+                }
+
+                // O slug fica travado na edição. Título novo só gera endereço na criação.
+                let lockedSlug = existingPost.slug;
+                if (!lockedSlug) {
+                    lockedSlug = await generateUniqueSlug(existingPost.title || title || "artigo", id);
+                    console.log(`[API /api/crud/blog] Slug ausente preenchido no PUT: ${lockedSlug}`);
+                } else {
+                    console.log(`[API /api/crud/blog] Slug mantido no PUT: ${lockedSlug}`);
                 }
 
                 // Remove as fotos existentes (como já estava)
@@ -197,9 +208,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
                     where: { id },
                     data: {
                         title,
-                        slug: newSlug, // 🌟 Adiciona o novo slug gerado
+                        slug: lockedSlug,
                         subtitle,
                         description,
+                        seoTitle: typeof seoTitle === "string" && seoTitle.trim() ? seoTitle.trim() : null,
                         metaDescription: metaDescription || null,
                         keywords: keywords || null,
                         relatedSlugs: slugsRelacionados,

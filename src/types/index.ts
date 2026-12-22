@@ -105,6 +105,7 @@ export interface BlogItem {
     slug: string | null; // Adicionado, pode ser string ou null se for opcional no Prisma
     subtitle?: string | null;
     description?: string | null;
+    seoTitle?: string | null;
     metaDescription?: string | null;
     keywords?: string | null;
     relatedSlugs?: string[];
