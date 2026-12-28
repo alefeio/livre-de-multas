@@ -24,7 +24,7 @@ test("all public nav renderers apply filter, public menu projections remove reti
  walk("src/pages");
 });
 test("metadata uses official absolute canonical and no unrelated legal service, embedded contact cannot override parent",()=>{
- for(const page of ["contato","atuacao","sobre","indexBKP","suspensao-cnh","recusa-bafometro","multa-cnh-provisoria"]){
+ for(const page of ["contato","atuacao","suspensao-cnh","recusa-bafometro","multa-cnh-provisoria"]){
    const s=readFileSync("src/pages/"+page+".tsx","utf8");
    assert.doesNotMatch(s,/pereiradesousa\.vercel\.app|Direito do Consumidor|Direito Trabalhista|Assessoria Jurídica Empresarial/);
    if(page!=="multa-cnh-provisoria")assert.ok(s.includes("https://www.livredemultasoficial.com.br/"+page),page);

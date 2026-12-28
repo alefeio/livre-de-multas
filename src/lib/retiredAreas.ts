@@ -1,6 +1,6 @@
 const SITE_ORIGIN = "https://www.livredemultasoficial.com.br";
 
-/** Public site only: former non-traffic services. Preserve storage/admin data. */
+/** Public site only: former non-traffic services and legacy pages. Preserve storage/admin data. */
 export const RETIRED_AREA_PATHS = [
   "/areas/direito-agrario",
   "/areas/direito-bancario",
@@ -16,7 +16,12 @@ export const RETIRED_AREA_PATHS = [
   "/areas/direito-previdenciario",
   "/areas/direito-tributario",
 ] as const;
-const retired = new Set<string>(RETIRED_AREA_PATHS);
+/** Explicitly retired unrelated/backup pages. Keep dynamic collections untouched. */
+export const RETIRED_LEGACY_PATHS = [
+  "/sobre", "/servicos", "/projetos", "/indexBKP", "/contatobkp",
+  "/reservar-vestido", "/solicitar-catalogo", "/agendar-visita",
+] as const;
+const retired = new Set<string>([...RETIRED_AREA_PATHS, ...RETIRED_LEGACY_PATHS].map(path => path.toLowerCase()));
 const ownHosts = new Set(["www.livredemultasoficial.com.br","livredemultasoficial.com.br","livre-de-multas.vercel.app"]);
 
 export function isRetiredAreaHref(href: unknown): boolean {
@@ -25,7 +30,8 @@ export function isRetiredAreaHref(href: unknown): boolean {
     const url = new URL(href.trim(), SITE_ORIGIN);
     if (!ownHosts.has(url.hostname.toLowerCase()) || !["http:","https:"].includes(url.protocol)) return false;
     const path = decodeURIComponent(url.pathname).replace(/\/+$/, "").toLowerCase();
-    return retired.has(path);
+    // No active legal-site route depends on the retired dress share namespace.
+    return retired.has(path) || path === "/share" || path.startsWith("/share/");
   } catch {
     return false;
   }
