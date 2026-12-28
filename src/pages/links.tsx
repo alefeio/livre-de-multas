@@ -16,8 +16,8 @@ import { FaWhatsapp } from "react-icons/fa";
 const BRAND = {
   name: "Livre de Multas Oficial - Especialista em Direito de Trânsito",
   legalName: "Livre de Multas Oficial - Especialista em Direito de Trânsito",
-  domain: "https://livredemultasoficial.com.br",
-  pageUrl: "https://livredemultasoficial.com.br",
+  domain: "https://www.livredemultasoficial.com.br",
+  pageUrl: "https://www.livredemultasoficial.com.br/links",
   phoneDisplay: "(91) 98395-7965",
   phoneE164: "+5591981006131",
   whatsappNumber: "5591981006131", // sem +, sem espaços
@@ -32,7 +32,7 @@ const BRAND = {
   googleMaps:
     "https://www.google.com/maps/search/?api=1&query=Av.+Gov.+Jos%C3%A9+Malcher,+153+-+Nazar%C3%A9,+Bel%C3%A9m+-+PA,+66035-065",
   logo: "https://res.cloudinary.com/dfh7fwtec/image/upload/v1768800952/dresses/yaiptstgtqs7a0brs9mh.jpg",
-  ogImage: "https://res.cloudinary.com/dfh7fwtec/image/upload/v1768800952/dresses/yaiptstgtqs7a0brs9mh.jpg", // ✅ opcional (crie depois). Se não existir, troque por uma imagem que exista.
+  ogImage: "/images/logo.png",
 };
 
 function buildWhatsAppLink(message: string) {
@@ -43,7 +43,7 @@ function buildWhatsAppLink(message: string) {
 export default function LinksPage() {
   const title = "Livre de Multas Oficial - Especialista em Direito de Trânsito | Links oficiais";
   const description =
-    "Fale com o escritório Livre de Multas Oficial - Especialista em Direito de Trânsito. Atendimento via WhatsApp, acesso ao site e redes sociais. Atuação em diversas áreas do Direito, com orientação técnica e humanizada.";
+    "Fale com o escritório Livre de Multas Oficial - Especialista em Direito de Trânsito. Atendimento via WhatsApp, acesso ao site e redes sociais. Atuação em Direito de Trânsito, com orientação técnica e humanizada.";
   const keywords =
     "Livre de Multas Oficial - Especialista em Direito de Trânsito, Direito de Trânsito em Belém, recurso de multa Belém, DETRAN-PA, SEMOB Belém";
 

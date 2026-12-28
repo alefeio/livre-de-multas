@@ -110,6 +110,38 @@ export const getServerSideProps: GetServerSideProps<HomePageProps> = async () =>
     }
 };
 
+/** Shared map layout, matching the max-width and gutters of ContactForm. */
+function ContactLocation({ standalone, address, mapEmbedUrl }: {
+    standalone: boolean; address: string; mapEmbedUrl: string;
+}) {
+    const Heading = standalone ? "h1" : "h2";
+    return (
+        <section className="w-full bg-[#f7f4ee]" aria-label="Localização do escritório">
+            <div className="relative z-10 flex flex-col items-center px-5 py-16 md:px-10 md:py-24">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6a32]">Belém</p>
+                <Heading className="mt-3 text-center font-serif text-3xl font-semibold !text-[#142033] md:text-5xl">
+                    Onde Estamos
+                </Heading>
+                <div className="w-full px-6">
+                    <p className="mx-auto mb-10 mt-4 max-w-2xl text-center text-lg leading-7 text-[#4d5563] break-words">
+                        {address}
+                    </p>
+                    <div className="relative mx-auto aspect-video min-h-[240px] w-full max-w-2xl overflow-hidden rounded-2xl border border-[#e4dccf] bg-white">
+                        <iframe
+                            title="Localização do Escritório Livre de Multas"
+                            src={mapEmbedUrl}
+                            className="absolute inset-0 h-full w-full border-0"
+                            allowFullScreen
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                        />
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
+
 export default function PageContato({ menu }: { menu?: MenuData | null }) {
     // Endereço: Av. Gov. José Malcher, 153 - Nazaré, Belém - PA, 66035-065, sala 12
     const address = "Av. Gov. José Malcher, 153 - Nazaré, Belém - PA, 66035-065, sala 12";
@@ -121,7 +153,7 @@ export default function PageContato({ menu }: { menu?: MenuData | null }) {
         "@context": "https://schema.org",
         "@type": "LegalService", // Alterado de LocalBusiness para LegalService (ou Lawyer)
         "name": "Livre de Multas",
-        "image": "https://res.cloudinary.com/dpnexaukz/image/upload/v1761676888/dresses/zkpnvv4q8mmmoknbvhhc.png", // Manter ou alterar a URL da imagem se precisar
+        "image": "https://www.livredemultasoficial.com.br/images/logo.png",
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "Av. Gov. José Malcher, 153 - Nazaré, sala 12",
@@ -139,7 +171,6 @@ export default function PageContato({ menu }: { menu?: MenuData | null }) {
         "priceRange": "$$", // Exemplo: indicando uma faixa de preço
         "sameAs": [
             "https://www.instagram.com/livredemultasoficial/", // Sugestão baseada em busca, verificar a URL exata
-            // "https://www.linkedin.com/company/machadoadvogadosassociados"
         ],
         "description": "Orientação, defesa e recurso de multas de trânsito, com atendimento em Belém/PA e online."
     };
@@ -180,62 +211,11 @@ export default function PageContato({ menu }: { menu?: MenuData | null }) {
             <div className="min-h-screen bg-[#101826] pt-24">
                 <MenuComponent menuData={menu} />
                 <Contato pageSlug="contato" />
-            <section className="bg-[#f7f4ee]">
-                <div className="relative z-10 flex flex-col items-center px-5 py-16 md:px-10 md:py-24">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6a32]">Belém</p>
-                    <h1 className="mt-3 font-serif text-3xl font-semibold !text-[#142033] md:text-5xl">
-                        Onde Estamos
-                    </h1>
-
-                    <p className="mb-10 mt-4 text-center text-lg leading-7 text-[#4d5563]">
-                        {address}
-                    </p>
-
-                    <div className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-[#e4dccf] bg-white">
-                        <div className="w-full" style={{ paddingBottom: '56.25%' }}>
-                            <iframe
-                                title="Localização do Escritório Livre de Multas"
-                                src={mapEmbedUrl}
-                                width="100%"
-                                height="100%"
-                                style={{ border: 0, position: 'absolute', top: 0, left: 0 }}
-                                allowFullScreen
-                                loading="lazy"
-                                referrerPolicy="no-referrer-when-downgrade"
-                            ></iframe>
-                        </div>
-                    </div>
-
-                </div>
-            </section>
+                <ContactLocation standalone address={address} mapEmbedUrl={mapEmbedUrl} />
                 <Footer menuData={menu} />
             </div>
             ) : (
-            <section className="bg-[#f7f4ee]">
-                <div className="relative z-10 flex flex-col items-center px-5 py-16 md:px-10 md:py-24">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#8a6a32]">Belém</p>
-                    <h2 className="mt-3 font-serif text-3xl font-semibold !text-[#142033] md:text-5xl">
-                        Onde Estamos
-                    </h2>
-                    <p className="mb-10 mt-4 text-center text-lg leading-7 text-[#4d5563]">
-                        {address}
-                    </p>
-                    <div className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-[#e4dccf] bg-white">
-                        <div className="w-full" style={{ paddingBottom: "56.25%" }}>
-                            <iframe
-                                title="Localização do Escritório Livre de Multas"
-                                src={mapEmbedUrl}
-                                width="100%"
-                                height="100%"
-                                style={{ border: 0, position: "absolute", top: 0, left: 0 }}
-                                allowFullScreen
-                                loading="lazy"
-                                referrerPolicy="no-referrer-when-downgrade"
-                            />
-                        </div>
-                    </div>
-                </div>
-            </section>
+                <ContactLocation standalone={false} address={address} mapEmbedUrl={mapEmbedUrl} />
             )}
         </>
     );

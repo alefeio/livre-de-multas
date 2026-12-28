@@ -62,20 +62,21 @@ const PoliticaDeCookies = ({ menu }: PoliticaDeCookiesProps) => {
         <>
             <Head>
                 <title>Política de Cookies | Livre de Multas</title>
+                <link rel="canonical" href="https://www.livredemultasoficial.com.br/politica-de-cookies" />
                 <meta name="description" content="Leia nossa Política de Cookies e entenda como utilizamos essas tecnologias para melhorar a sua experiência em nosso site." />
                 
                 {/* Metas para Redes Sociais (Open Graph) */}
                 <meta property="og:title" content="Política de Cookies da Livre de Multas" />
-                <meta property="og:description" content="Conheça a nossa política de privacidade e cookies. Sua segurança e transparência são nossa prioridade." />
-                <meta property="og:image" content="https://curva-eng.vercel.app/images/logo.png" />
-                <meta property="og:url" content="https://curva-eng.vercel.app/politica-de-cookies" />
+                <meta property="og:description" content="Esta página descreve como a Livre de Multas utiliza cookies em seu site." />
+                <meta property="og:image" content="https://www.livredemultasoficial.com.br/images/logo.png" />
+                <meta property="og:url" content="https://www.livredemultasoficial.com.br/politica-de-cookies" />
                 <meta property="og:type" content="website" />
 
                 {/* Metas para Twitter */}
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Política de Cookies" />
                 <meta name="twitter:description" content="Leia sobre como a Livre de Multas utiliza cookies em seu site." />
-                <meta name="twitter:image" content="https://curva-eng.vercel.app/images/logo.png" />
+                <meta name="twitter:image" content="https://www.livredemultasoficial.com.br/images/logo.png" />
             </Head>
 
             <div className="py-16 min-h-screen flex flex-col">

@@ -1,5 +1,0 @@
-{
-  "ignoreCommand": "exit 0",
-  "installCommand": "echo 'isolated preview guard - no install'",
-  "buildCommand": "exit 1"
-}
