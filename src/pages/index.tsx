@@ -1,3 +1,4 @@
+import { excludeRetiredAreaLinks } from "lib/retiredAreas";
 import { GetServerSideProps } from "next";
 import Head from "next/head";
 import FAQ from "../components/FAQ";
@@ -80,7 +81,7 @@ export const getServerSideProps: GetServerSideProps<HomeProps> = async ({ res })
 
     let formattedMenu: MenuData | null = null;
     if (rawMenu && rawMenu.links && Array.isArray(rawMenu.links)) {
-      const links: LinkItem[] = (rawMenu.links as unknown as LinkItem[]).map((link) => ({
+      const links: LinkItem[] = excludeRetiredAreaLinks(rawMenu.links as unknown as LinkItem[]).map((link) => ({
         id: link.id,
         text: link.text,
         url: link.url,

@@ -1,3 +1,4 @@
+import { excludeRetiredAreaLinks } from "lib/retiredAreas";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useEffect, useMemo, useState } from "react";
@@ -55,7 +56,8 @@ export function MenuInterno({ menuData, serviceTitle, whatsappMessage, backHref 
   }, [whatsappMessage]);
 
   if (!menuData) return null;
-  const { logoUrl, links } = menuData;
+  const { logoUrl } = menuData;
+  const links = excludeRetiredAreaLinks(menuData.links || []);
 
   const authButton =
     status === "loading" ? (

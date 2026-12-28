@@ -1,3 +1,4 @@
+import { excludeRetiredAreaLinks } from "lib/retiredAreas";
 // pages/index.tsx
 import { PrismaClient } from '@prisma/client';
 import { GetServerSideProps } from 'next';
@@ -73,7 +74,7 @@ export const getServerSideProps: GetServerSideProps<HomePageProps> = async () =>
         // O tipo do formattedMenu agora corresponde à estrutura esperada
         let formattedMenu: MenuData | null = null;
         if (rawMenu && rawMenu.links && Array.isArray(rawMenu.links)) {
-            const links: LinkItem[] = rawMenu.links.map((link: any) => ({
+            const links: LinkItem[] = excludeRetiredAreaLinks(rawMenu.links as unknown as LinkItem[]).map((link: any) => ({
                 id: link.id,
                 text: link.text,
                 url: link.url,
@@ -126,7 +127,7 @@ export default function Sobre({ menu }: HomePageProps) {
             "postalCode": "66035-065",
             "addressCountry": "BR"
         },
-        "url": "https://pereiradesousa.vercel.app/",
+        "url": "https://www.livredemultasoficial.com.br/",
         "telephone": "+5591981006131", // Telefone atualizado
         "areaServed": [
             { "@type": "City", "name": "Belém" },
@@ -137,7 +138,7 @@ export default function Sobre({ menu }: HomePageProps) {
             "https://www.instagram.com/livredemultasoficial/", // Sugestão baseada em busca, verificar a URL exata
             // "https://www.linkedin.com/company/machadoadvogadosassociados"
         ],
-        "description": "Escritório de advocacia em Belém, PA. Especializado em Direito do Consumidor, Direito Trabalhista e Assessoria Jurídica Empresarial."
+        "description": "Orientação, defesa e recurso de multas de trânsito, com atendimento em Belém/PA e online."
     };
 
     const [showExitModal, setShowExitModal] = useState(false);
@@ -146,26 +147,27 @@ export default function Sobre({ menu }: HomePageProps) {
         <>
             <Head>
                 {/* Título Otimizado para SEO de Advocacia */}
-                <title>Livre de Multas Oficial - Especialista em Direito de Trânsito :: Atuamos com foco em orientação clara e estratégia técnica para defesa e recurso de multas de trânsito, com atendimento direto e acompanhamento durante o processo.</title>
+                <title>Sobre a Livre de Multas | Direito de Trânsito</title>
+                <link rel="canonical" href="https://www.livredemultasoficial.com.br/sobre" />
 
                 {/* Descrição Otimizada para SEO de Advocacia */}
-                <meta name="description" content="Livre de Multas: Soluções jurídicas completas e personalizadas para proteger seus direitos. Especialistas em Direito do Consumidor, Trabalhista e Assessoria Empresarial. Atendimento em Belém/PA e online." />
+                <meta name="description" content="Conheça a Livre de Multas e sua atuação em orientação, defesa e recurso de multas de trânsito, com atendimento em Belém/PA e online." />
 
                 {/* Keywords Otimizadas para Advocacia */}
-                <meta name="keywords" content="Livre de Multas Oficial - Especialista em Direito de Trânsito :: Atuamos com foco em orientação clara e estratégia técnica para defesa e recurso de multas de trânsito, com atendimento direto e acompanhamento durante o processo." />
+                <meta name="keywords" content="direito de trânsito, recurso de multas, defesa de trânsito, CNH, Belém, Pará" />
 
                 {/* Metas para Redes Sociais (Open Graph) */}
-                <meta property="og:title" content="Livre de Multas | Compromisso com Seus Direitos" />
-                <meta property="og:description" content="Da escuta ao resultado, oferecemos soluções jurídicas completas e personalizadas. Transparência, experiência e relacionamento próximo para sua segurança jurídica." />
-                <meta property="og:image" content="https://res.cloudinary.com/dpnexaukz/image/upload/v1761676888/dresses/zkpnvv4q8mmmoknbvhhc.png" /> {/* Use o logo ou uma imagem institucional relevante */}
-                <meta property="og:url" content="https://pereiradesousa.vercel.app/" />
+                <meta property="og:title" content="Sobre a Livre de Multas | Direito de Trânsito" />
+                <meta property="og:description" content="Conheça a Livre de Multas e sua atuação em orientação, defesa e recurso de multas de trânsito, com atendimento em Belém/PA e online." />
+                <meta property="og:image" content="https://www.livredemultasoficial.com.br/images/logo.png" /> {/* Use o logo ou uma imagem institucional relevante */}
+                <meta property="og:url" content="https://www.livredemultasoficial.com.br/sobre" />
                 <meta property="og:type" content="website" />
 
                 {/* Metas para Twitter */}
                 <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Livre de Multas" />
-                <meta name="twitter:description" content="Especialistas em Direito do Consumidor, Trabalhista e Empresarial. Atendimento humanizado e focado em resultados." />
-                <meta name="twitter:image" content="https://res.cloudinary.com/dpnexaukz/image/upload/v1761676888/dresses/zkpnvv4q8mmmoknbvhhc.png" /> {/* Use o logo ou uma imagem institucional relevante */}
+                <meta name="twitter:title" content="Sobre a Livre de Multas | Direito de Trânsito" />
+                <meta name="twitter:description" content="Conheça a Livre de Multas e sua atuação em orientação, defesa e recurso de multas de trânsito, com atendimento em Belém/PA e online." />
+                <meta name="twitter:image" content="https://www.livredemultasoficial.com.br/images/logo.png" /> {/* Use o logo ou uma imagem institucional relevante */}
 
                 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
                 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />

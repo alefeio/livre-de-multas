@@ -1,3 +1,4 @@
+import { excludeRetiredAreaLinks } from "lib/retiredAreas";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -64,7 +65,7 @@ const normalizeHref = (url: string) => {
 
 export default function Footer({ menuData, whatsappHref }: MenuProps) {
   const logoUrl = menuData?.logoUrl;
-  const menuLinks = menuData?.links || [];
+  const menuLinks = excludeRetiredAreaLinks(menuData?.links || []);
 
   // ✅ Ajuste aqui para os dados reais do Livre de Multas (se necessário)
   const CONTACT = {

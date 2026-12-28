@@ -1,3 +1,4 @@
+import { excludeRetiredAreaLinks } from "lib/retiredAreas";
 // pages/atuacao/suspensao-cnh.tsx
 import { PrismaClient } from "@prisma/client";
 import { GetServerSideProps } from "next";
@@ -32,7 +33,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async () => {
 
     let formattedMenu: MenuData | null = null;
     if (rawMenu && rawMenu.links && Array.isArray(rawMenu.links)) {
-      const links: LinkItem[] = rawMenu.links.map((link: any) => ({
+      const links: LinkItem[] = excludeRetiredAreaLinks(rawMenu.links as unknown as LinkItem[]).map((link: any) => ({
         id: link.id,
         text: link.text,
         url: link.url,
@@ -105,9 +106,8 @@ function IconAlert() {
 }
 
 export default function SuspensaoCnhPage({ menu }: PageProps) {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
-  const ogImage = `${baseUrl}/images/logo.jpg`;
-  const canonicalUrl = "https://www.livredemultasoficial.com.br/atuacao/suspensao-cnh";
+  const ogImage = "https://www.livredemultasoficial.com.br/images/logo.png";
+  const canonicalUrl = "https://www.livredemultasoficial.com.br/suspensao-cnh";
 
   const faqs: FaqItem[] = useMemo(
     () => [
@@ -212,9 +212,9 @@ export default function SuspensaoCnhPage({ menu }: PageProps) {
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:secure_url" content={ogImage} />
         <meta property="og:image:alt" content="Livre de Multas" />
-        <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="400" />
+        <meta property="og:image:height" content="400" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Suspensão da CNH | Livre de Multas" />
