@@ -1,3 +1,4 @@
+import { excludeRetiredAreaLinks } from "lib/retiredAreas";
 import { GetServerSideProps } from 'next';
 import Head from 'next/head';
 import { Menu as MenuComponent } from 'components/Menu';
@@ -20,7 +21,7 @@ export const getServerSideProps: GetServerSideProps<BlogIndexProps> = async ({ r
         const rawMenu = await prisma.menu.findFirst({ orderBy: { id: "asc" } });
         let formattedMenu: MenuData | null = null;
         if (rawMenu && Array.isArray(rawMenu.links)) {
-            const links: LinkItem[] = (rawMenu.links as unknown as LinkItem[]).map(link => ({
+            const links: LinkItem[] = excludeRetiredAreaLinks(rawMenu.links as unknown as LinkItem[]).map(link => ({
                 id: link.id,
                 text: link.text,
                 url: link.url,

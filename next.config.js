@@ -66,17 +66,8 @@ const nextConfig = {
     return config;
   },
 
-  experimental: {
-    // RESOLUÇÃO DO ERRO: Adiciona suporte ao Turbopack espelhando as travas do Webpack
-    turbopack: {
-      resolveAlias: {
-        fs: false,
-        async_hooks: false,
-      },
-    },
-    // Otimização para pacotes que devem rodar apenas no servidor (Prisma, Auth, etc)
-    serverExternalPackages: ['@prisma/client', 'resend', '@auth/prisma-adapter'],
-  },
+  // Next 15: opções de externalização estáveis. Os scripts permanecem em Webpack.
+  serverExternalPackages: ['@prisma/client', 'resend', '@auth/prisma-adapter'],
 };
 
 module.exports = nextConfig;

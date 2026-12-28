@@ -1,3 +1,4 @@
+import { excludeRetiredAreaLinks } from "lib/retiredAreas";
 // pages/blog/[slug].tsx
 import prisma from "../../../lib/prisma";
 import { GetServerSideProps } from "next";
@@ -129,7 +130,7 @@ export const getServerSideProps: GetServerSideProps<BlogPageProps> = async (
     let formattedMenu: MenuData | null = null;
 
     if (rawMenu && Array.isArray(rawMenu.links)) {
-      const links: LinkItem[] = rawMenu.links.map((link: any) => ({
+      const links: LinkItem[] = excludeRetiredAreaLinks(rawMenu.links as unknown as LinkItem[]).map((link: any) => ({
         id: link.id,
         text: link.text,
         url: link.url,

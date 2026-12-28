@@ -1,3 +1,4 @@
+import { excludeRetiredAreaLinks } from "lib/retiredAreas";
 // pages/atuacao/multa-cnh-provisoria.tsx
 import { PrismaClient } from "@prisma/client";
 import { GetServerSideProps } from "next";
@@ -32,7 +33,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async () => {
 
         let formattedMenu: MenuData | null = null;
         if (rawMenu && rawMenu.links && Array.isArray(rawMenu.links)) {
-            const links: LinkItem[] = rawMenu.links.map((link: any) => ({
+            const links: LinkItem[] = excludeRetiredAreaLinks(rawMenu.links as unknown as LinkItem[]).map((link: any) => ({
                 id: link.id,
                 text: link.text,
                 url: link.url,
@@ -105,8 +106,7 @@ function IconAlert() {
 }
 
 export default function MultaCnhProvisoriaPage({ menu }: PageProps) {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
-    const ogImage = `${baseUrl}/images/logo.jpg`;
+    const ogImage = "https://www.livredemultasoficial.com.br/images/logo.png";
     const canonicalUrl = "https://www.livredemultasoficial.com.br/atuacao/multa-cnh-provisoria";
 
     const faqs: FaqItem[] = useMemo(
@@ -206,9 +206,9 @@ export default function MultaCnhProvisoriaPage({ menu }: PageProps) {
                 <meta property="og:image" content={ogImage} />
                 <meta property="og:image:secure_url" content={ogImage} />
                 <meta property="og:image:alt" content="Livre de Multas" />
-                <meta property="og:image:type" content="image/jpeg" />
-                <meta property="og:image:width" content="1200" />
-                <meta property="og:image:height" content="630" />
+                <meta property="og:image:type" content="image/png" />
+                <meta property="og:image:width" content="400" />
+                <meta property="og:image:height" content="400" />
 
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Multa na CNH Provisória (PPD) | Livre de Multas" />
